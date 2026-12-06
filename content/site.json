@@ -1,0 +1,115 @@
+{
+  "name": "AIRWAY",
+  "fullName": "Airway & Respiratory Research Laboratory",
+  "tagline": "We study how we breathe — so more people can.",
+  "institution": "Faculty of Medicine, Example University",
+  "city": "İzmir, Türkiye",
+  "email": "contact@airway-lab.example",
+  "address": "Building C, Floor 3 · Example University Campus · 35000 İzmir",
+  "founded": 2012,
+  "social": {
+    "x": "#",
+    "linkedin": "#",
+    "scholar": "#",
+    "github": "#"
+  },
+  "stats": [
+    {
+      "value": 148,
+      "suffix": "",
+      "label": "Peer-reviewed papers"
+    },
+    {
+      "value": 23,
+      "suffix": "",
+      "label": "Active researchers"
+    },
+    {
+      "value": 12,
+      "suffix": "",
+      "label": "Funded projects"
+    },
+    {
+      "value": 9.4,
+      "suffix": "M€",
+      "label": "Research funding",
+      "decimals": 1
+    }
+  ],
+  "keywords": [
+    "Asthma",
+    "COPD",
+    "Cystic Fibrosis",
+    "Airway Epithelium",
+    "Mucociliary Clearance",
+    "Lung Organoids",
+    "Pulmonary Fibrosis",
+    "Inhaled Therapeutics",
+    "Respiratory Microbiome",
+    "Air Pollution",
+    "Single-cell Omics",
+    "Computational Fluid Dynamics"
+  ],
+  "mission": {
+    "statement": "We exist to understand how the airway breathes, defends and repairs itself — and to turn that knowledge into better care for the half a billion people living with chronic respiratory disease.",
+    "pillars": [
+      {
+        "title": "Understand",
+        "text": "Map how airway cells sense the outside world, and what changes in asthma, COPD and cystic fibrosis."
+      },
+      {
+        "title": "Translate",
+        "text": "Carry findings from the bench to patients through clinical cohorts and partner hospitals."
+      },
+      {
+        "title": "Train",
+        "text": "Grow the next generation of respiratory scientists, clinicians and engineers."
+      }
+    ]
+  },
+  "now": {
+    "updated": "December 2026",
+    "summary": "This year we are focused on airway regeneration, a growing asthma cohort and open, shareable tools for the respiratory community.",
+    "items": [
+      {
+        "label": "In progress",
+        "text": "Patient-derived airway organoids are now used to test inhaled drugs before clinical trials."
+      },
+      {
+        "label": "Milestone",
+        "text": "Our asthma cohort has reached 1,200 participants across three hospitals."
+      },
+      {
+        "label": "Funding",
+        "text": "An ERC Consolidator Grant now supports the regeneration program until 2031."
+      },
+      {
+        "label": "Hiring",
+        "text": "We are recruiting two PhD students and one postdoctoral fellow."
+      }
+    ]
+  },
+  "piQuote": "The airway is the body's first conversation with the outside world. We want to understand every word of it.",
+  "positions": [
+    {
+      "title": "PhD student — Airway regeneration",
+      "type": "Full-time · 4 yrs"
+    },
+    {
+      "title": "PhD student — Computational airflow",
+      "type": "Full-time · 4 yrs"
+    },
+    {
+      "title": "Postdoctoral fellow — Single-cell omics",
+      "type": "Full-time · 2 yrs"
+    }
+  ],
+  "partners": [
+    "Example University Hospital",
+    "Imperial College London",
+    "Hubrecht Institute",
+    "TÜBİTAK",
+    "European Respiratory Society",
+    "WHO Europe"
+  ]
+}

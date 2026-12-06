@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="rotate(38 200 200)">
+    <path d="M190 55h20v25h-20Zm-5-15h30v15h-30Z"/>
+    <path d="M184 80h32c8 0 13 7 13 15v104c0 15-8 27-13 39h-32c-5-12-13-24-13-39V95c0-8 5-15 13-15Z"/>
+    <path d="M184 238h32v20h-32Zm5 20h22l-5 58h-12Zm5 58 3 34h6l3-34"/>
+    <path d="M187 119h26v51h-26Zm5 10h16m-16 10h16m-16 10h10M181 184v14c0 10 5 19 9 26m39-120h14v144h-16m8-130v116m-8 14v10h16v-10"/>
+  </g>
+</svg>

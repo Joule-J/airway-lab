@@ -1,0 +1,29 @@
+{
+  "news": [
+    {
+      "date": "2026-11-18",
+      "title": "ERC Consolidator Grant awarded to the regeneration program",
+      "tag": "Funding"
+    },
+    {
+      "date": "2026-10-02",
+      "title": "Our asthma cohort reaches 1,200 participants",
+      "tag": "Milestone"
+    },
+    {
+      "date": "2026-09-12",
+      "title": "Three talks accepted at the ERS International Congress",
+      "tag": "Conference"
+    },
+    {
+      "date": "2026-07-25",
+      "title": "Emre Koç wins Young Investigator Award",
+      "tag": "Award"
+    },
+    {
+      "date": "2026-05-04",
+      "title": "Open positions: 2 PhD students, 1 postdoc",
+      "tag": "Hiring"
+    }
+  ]
+}

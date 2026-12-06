@@ -1,0 +1,140 @@
+{
+  "publications": [
+    {
+      "year": 2026,
+      "title": "Basal cell niches orchestrate airway regeneration after viral injury",
+      "authors": "Koç E, Şahin A, Kaya E, Arslan M",
+      "journal": "Nature Cell Biology",
+      "tags": [
+        "epithelium"
+      ],
+      "doi": "#",
+      "featured": true
+    },
+    {
+      "year": 2026,
+      "title": "Wearable spirometry reveals nocturnal phenotypes of severe asthma",
+      "authors": "Aydın D, Arslan M, et al.",
+      "journal": "The Lancet Respiratory Medicine",
+      "tags": [
+        "asthma"
+      ],
+      "doi": "#",
+      "featured": true
+    },
+    {
+      "year": 2025,
+      "title": "Oscillometry detects small airway disease a decade before spirometric COPD",
+      "authors": "Yıldız C, Polat İ, Arslan M",
+      "journal": "American Journal of Respiratory and Critical Care Medicine",
+      "tags": [
+        "copd"
+      ],
+      "doi": "#",
+      "featured": true
+    },
+    {
+      "year": 2025,
+      "title": "Patient-derived nasal cultures predict CFTR modulator response",
+      "authors": "Demir Z, Güneş N, Kurt M, et al.",
+      "journal": "Journal of Cystic Fibrosis",
+      "tags": [
+        "cf"
+      ],
+      "doi": "#"
+    },
+    {
+      "year": 2025,
+      "title": "PM2.5 peaks disrupt epithelial tight junctions within hours",
+      "authors": "Öztürk S, Taş O, Kaya E",
+      "journal": "Environmental Health Perspectives",
+      "tags": [
+        "pollution"
+      ],
+      "doi": "#"
+    },
+    {
+      "year": 2024,
+      "title": "A single-cell atlas of the human small airway in health and COPD",
+      "authors": "Şahin A, Yıldız C, et al.",
+      "journal": "Cell",
+      "tags": [
+        "copd",
+        "epithelium"
+      ],
+      "doi": "#",
+      "featured": true
+    },
+    {
+      "year": 2024,
+      "title": "Patient-specific CFD guides paediatric inhaler dosing",
+      "authors": "Çelik B, Erdem K, Arslan M",
+      "journal": "European Respiratory Journal",
+      "tags": [
+        "cfd"
+      ],
+      "doi": "#"
+    },
+    {
+      "year": 2024,
+      "title": "Deep learning quantification of ciliary beat frequency from high-speed video",
+      "authors": "Güneş N, Demir Z",
+      "journal": "Scientific Reports",
+      "tags": [
+        "cf"
+      ],
+      "doi": "#"
+    },
+    {
+      "year": 2023,
+      "title": "IL-33 driven endotypes in treatment-resistant asthma",
+      "authors": "Arslan M, Aydın D, et al.",
+      "journal": "Journal of Allergy and Clinical Immunology",
+      "tags": [
+        "asthma"
+      ],
+      "doi": "#"
+    },
+    {
+      "year": 2023,
+      "title": "Mucus rheology as a biomarker of exacerbation risk",
+      "authors": "Demir Z, Polat İ",
+      "journal": "Thorax",
+      "tags": [
+        "cf",
+        "copd"
+      ],
+      "doi": "#"
+    },
+    {
+      "year": 2022,
+      "title": "Urban NO₂ exposure and emergency respiratory visits: a 10-year analysis",
+      "authors": "Öztürk S, Arslan M",
+      "journal": "European Respiratory Journal",
+      "tags": [
+        "pollution"
+      ],
+      "doi": "#"
+    },
+    {
+      "year": 2022,
+      "title": "Air–liquid interface organoids model smoke-induced remodelling",
+      "authors": "Kaya E, Aksoy B, Koç E",
+      "journal": "Stem Cell Reports",
+      "tags": [
+        "epithelium"
+      ],
+      "doi": "#"
+    },
+    {
+      "year": 2021,
+      "title": "Quantitative CT texture analysis in early emphysema",
+      "authors": "Yıldız C, et al.",
+      "journal": "Radiology",
+      "tags": [
+        "copd"
+      ],
+      "doi": "#"
+    }
+  ]
+}

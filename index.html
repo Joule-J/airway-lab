@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIRWAY Lab — Airway & Respiratory Research Laboratory</title>
+  <meta name="description" content="Airway & Respiratory Research Laboratory — asthma, COPD, cystic fibrosis, airway regeneration and air pollution research.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="home" id="top">
+<main id="page">
+
+  <!-- HERO — centered copy over the point-cloud lungs -->
+  <section class="hero hero--center">
+    <div class="container hero__copy">
+      <span class="mono label">Airway &amp; Respiratory Research Laboratory</span>
+      <h1 class="d-1 split">Understanding the airway,<br><em>one breath at a time.</em></h1>
+    </div>
+    <div class="hero__stage">
+      <canvas id="airway" data-layout="center" aria-hidden="true"></canvas>
+      <div class="hero__hint mono muted"><i></i>Move your cursor over the lungs</div>
+    </div>
+  </section>
+
+  <!-- MISSION -->
+  <section class="section"><div class="container narrow center">
+    <span class="mono label">Our mission</span>
+    <p class="statement" data-mission></p>
+    <div class="pillars" data-pillars></div>
+  </div></section>
+
+  <!-- NOW -->
+  <section class="section"><div class="container narrow center">
+    <span class="mono label">Where we are now</span>
+    <h2 class="d-2 split">The lab today.</h2>
+    <p class="lead" data-reveal data-now-summary></p>
+    <ul class="now" data-now></ul>
+    <div class="facts" data-reveal>
+      <div><strong data-founded>2012</strong><span class="muted">Established</span></div>
+      <div><strong data-team-count>15</strong><span class="muted">Researchers</span></div>
+      <div><strong data-research-count>6</strong><span class="muted">Programs</span></div>
+      <div><strong data-pub-count>13</strong><span class="muted">Publications</span></div>
+    </div>
+    <p class="mono muted now__updated">Updated <span data-now-updated></span></p>
+  </div></section>
+
+</main>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/airway.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

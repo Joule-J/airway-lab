@@ -1,0 +1,283 @@
+{
+  "members": [
+    {
+      "id": "prof-mert-arslan",
+      "name": "Prof. Dr. Mert Arslan",
+      "role": "Principal Investigator",
+      "group": "Faculty",
+      "focus": "Severe asthma, airway immunology",
+      "bio": "Founded the lab in 2012 after a postdoc at Imperial College London. Pulmonologist and immunologist with 120+ publications.",
+      "photo": "",
+      "programs": [
+        "asthma",
+        "copd",
+        "pollution"
+      ],
+      "education": [
+        "MD, Ege University (2002)",
+        "PhD Immunology, Ege University (2007)",
+        "Postdoc, Imperial College London (2008–2012)"
+      ],
+      "email": "mert.arslan@airway-lab.example",
+      "orcid": "#",
+      "scholar": "#"
+    },
+    {
+      "id": "dr-elif-kaya",
+      "name": "Assoc. Prof. Elif Kaya",
+      "role": "Co-Investigator",
+      "group": "Faculty",
+      "focus": "Epithelial stem cells, organoids",
+      "bio": "Leads the regeneration program. Previously at the Hubrecht Institute.",
+      "photo": "",
+      "programs": [
+        "epithelium"
+      ],
+      "education": [
+        "PhD Cell Biology, Boğaziçi University (2011)",
+        "Postdoc, Hubrecht Institute (2012–2016)"
+      ],
+      "email": "elif.kaya@airway-lab.example",
+      "orcid": "#",
+      "scholar": "#"
+    },
+    {
+      "id": "dr-can-yildiz",
+      "name": "Dr. Can Yıldız",
+      "role": "Senior Scientist",
+      "group": "Faculty",
+      "focus": "Pulmonary imaging, COPD",
+      "bio": "Radiologist turned imaging scientist building quantitative CT pipelines.",
+      "photo": "",
+      "programs": [
+        "copd"
+      ],
+      "education": [
+        "MD, Hacettepe University (2009)",
+        "Radiology residency, Ankara (2014)"
+      ],
+      "email": "can.yildiz@airway-lab.example",
+      "orcid": "#",
+      "scholar": "#"
+    },
+    {
+      "id": "dr-zeynep-demir",
+      "name": "Dr. Zeynep Demir",
+      "role": "Senior Scientist",
+      "group": "Faculty",
+      "focus": "Cystic fibrosis, mucus biophysics",
+      "bio": "Biophysicist working at the boundary of fluids and cell biology.",
+      "photo": "",
+      "programs": [
+        "cf"
+      ],
+      "education": [
+        "PhD Biophysics, METU (2014)",
+        "Postdoc, UNC Chapel Hill (2015–2018)"
+      ],
+      "email": "zeynep.demir@airway-lab.example",
+      "orcid": "#",
+      "scholar": "#"
+    },
+    {
+      "id": "dr-selin-ozturk",
+      "name": "Dr. Selin Öztürk",
+      "role": "Postdoctoral Fellow",
+      "group": "Postdocs",
+      "focus": "Environmental exposure",
+      "bio": "Marie Skłodowska-Curie fellow studying particulate toxicity.",
+      "photo": "",
+      "programs": [
+        "pollution"
+      ],
+      "education": [
+        "PhD Environmental Health, Dokuz Eylül University (2021)"
+      ],
+      "email": "selin.ozturk@airway-lab.example",
+      "orcid": "#",
+      "scholar": "#"
+    },
+    {
+      "id": "dr-baris-celik",
+      "name": "Dr. Barış Çelik",
+      "role": "Postdoctoral Fellow",
+      "group": "Postdocs",
+      "focus": "Computational fluid dynamics",
+      "bio": "Mechanical engineer modelling airflow in patient-specific airways.",
+      "photo": "",
+      "programs": [
+        "cfd"
+      ],
+      "education": [
+        "PhD Mechanical Engineering, İTÜ (2020)"
+      ],
+      "email": "baris.celik@airway-lab.example",
+      "orcid": "#",
+      "scholar": "#"
+    },
+    {
+      "id": "dr-ayse-sahin",
+      "name": "Dr. Ayşe Şahin",
+      "role": "Postdoctoral Fellow",
+      "group": "Postdocs",
+      "focus": "Single-cell transcriptomics",
+      "bio": "Computational biologist building the lab's single-cell atlas.",
+      "photo": "",
+      "programs": [
+        "epithelium",
+        "copd"
+      ],
+      "education": [
+        "PhD Bioinformatics, Sabancı University (2022)"
+      ],
+      "email": "ayse.sahin@airway-lab.example",
+      "orcid": "#",
+      "scholar": "#"
+    },
+    {
+      "id": "emre-koc",
+      "name": "Emre Koç",
+      "role": "PhD Candidate",
+      "group": "PhD Students",
+      "focus": "Basal cell plasticity",
+      "bio": "Fourth-year PhD student in the regeneration program.",
+      "photo": "",
+      "programs": [
+        "epithelium"
+      ],
+      "education": [
+        "MSc Molecular Biology, Ege University (2022)"
+      ],
+      "email": "emre.koc@airway-lab.example",
+      "orcid": "#",
+      "scholar": "#"
+    },
+    {
+      "id": "deniz-aydin",
+      "name": "Deniz Aydın",
+      "role": "PhD Candidate",
+      "group": "PhD Students",
+      "focus": "Asthma endotypes",
+      "bio": "Clinician-scientist in the severe asthma cohort.",
+      "photo": "",
+      "programs": [
+        "asthma"
+      ],
+      "education": [
+        "MD, Dokuz Eylül University (2020)"
+      ],
+      "email": "deniz.aydin@airway-lab.example",
+      "orcid": "#",
+      "scholar": "#"
+    },
+    {
+      "id": "irem-polat",
+      "name": "İrem Polat",
+      "role": "PhD Student",
+      "group": "PhD Students",
+      "focus": "Microbiome & exacerbations",
+      "bio": "Studying how airway bacteria trigger COPD flare-ups.",
+      "photo": "",
+      "programs": [
+        "copd"
+      ],
+      "education": [
+        "MSc Microbiology, Ege University (2023)"
+      ],
+      "email": "irem.polat@airway-lab.example",
+      "orcid": "#",
+      "scholar": "#"
+    },
+    {
+      "id": "kaan-erdem",
+      "name": "Kaan Erdem",
+      "role": "PhD Student",
+      "group": "PhD Students",
+      "focus": "Inhaler particle deposition",
+      "bio": "Builds the CFD meshes and validates them with 3D-printed airways.",
+      "photo": "",
+      "programs": [
+        "cfd"
+      ],
+      "education": [
+        "MSc Mechanical Engineering, İYTE (2023)"
+      ],
+      "email": "kaan.erdem@airway-lab.example",
+      "orcid": "#",
+      "scholar": "#"
+    },
+    {
+      "id": "nil-gunes",
+      "name": "Nil Güneş",
+      "role": "MSc Student",
+      "group": "MSc Students",
+      "focus": "Ciliary beat analysis",
+      "bio": "Developing a deep-learning tool for ciliary beat frequency.",
+      "photo": "",
+      "programs": [
+        "cf"
+      ],
+      "education": [
+        "BSc Computer Engineering, İYTE (2024)"
+      ],
+      "email": "nil.gunes@airway-lab.example",
+      "orcid": "#",
+      "scholar": "#"
+    },
+    {
+      "id": "ozan-tas",
+      "name": "Ozan Taş",
+      "role": "MSc Student",
+      "group": "MSc Students",
+      "focus": "Urban sensor data",
+      "bio": "Joins air quality data with hospital admissions.",
+      "photo": "",
+      "programs": [
+        "pollution"
+      ],
+      "education": [
+        "BSc Statistics, Dokuz Eylül University (2024)"
+      ],
+      "email": "ozan.tas@airway-lab.example",
+      "orcid": "#",
+      "scholar": "#"
+    },
+    {
+      "id": "melis-kurt",
+      "name": "Melis Kurt",
+      "role": "Lab Manager",
+      "group": "Staff",
+      "focus": "Operations & biosafety",
+      "bio": "Keeps the lab running — and everyone safe.",
+      "photo": "",
+      "programs": [
+        "cf",
+        "epithelium"
+      ],
+      "education": [
+        "MSc Biology, Ege University (2015)"
+      ],
+      "email": "melis.kurt@airway-lab.example",
+      "orcid": "#",
+      "scholar": "#"
+    },
+    {
+      "id": "burak-aksoy",
+      "name": "Burak Aksoy",
+      "role": "Research Technician",
+      "group": "Staff",
+      "focus": "Cell culture core",
+      "bio": "Runs the air–liquid interface culture core facility.",
+      "photo": "",
+      "programs": [
+        "epithelium"
+      ],
+      "education": [
+        "BSc Molecular Biology, Ege University (2017)"
+      ],
+      "email": "burak.aksoy@airway-lab.example",
+      "orcid": "#",
+      "scholar": "#"
+    }
+  ]
+}

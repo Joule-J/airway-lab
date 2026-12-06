@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publications — AIRWAY Lab</title>
+  <meta name="description" content="Publications of the Airway & Respiratory Research Laboratory.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="publications" id="top">
+<main id="page">
+
+  <section class="page-hero">
+    <div class="page-hero__rings" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="container">
+      <div class="crumbs mono"><a href="index.html">Home</a><span>/</span><span>Publications</span></div>
+      <div class="page-hero__grid">
+        <h1 class="d-1 split">Published<br><em>work.</em></h1>
+        <p class="lead" data-reveal><span data-pub-count></span> peer-reviewed papers. Filter by year or research program, or search by title, author or journal.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0"><div class="container">
+    <div class="pub-tools">
+      <div class="filters" data-years></div>
+      <div class="pub-tools__right">
+        <select class="select" data-topic aria-label="Research program"></select>
+        <input class="search" type="search" placeholder="Search title, author, journal…" data-search>
+      </div>
+    </div>
+    <div class="mono muted" style="margin-bottom:14px">Showing <span data-shown></span></div>
+    <div class="pubs" data-pubs></div>
+  </div></section>
+
+</main>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/airway.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

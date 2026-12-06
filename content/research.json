@@ -1,0 +1,106 @@
+{
+  "programs": [
+    {
+      "id": "epithelium",
+      "number": "01",
+      "title": "Airway Epithelium & Repair",
+      "short": "How the airway lining senses injury and rebuilds itself.",
+      "description": "Using air–liquid interface cultures and patient-derived organoids, we map how basal progenitor cells coordinate regeneration after viral infection, smoke exposure and chronic inflammation.",
+      "lead": "dr-elif-kaya",
+      "status": "Active",
+      "funding": "ERC Starting Grant",
+      "years": "2021 — 2026",
+      "tags": [
+        "Organoids",
+        "Stem cells",
+        "Regeneration"
+      ],
+      "color": "#1F3DFF"
+    },
+    {
+      "id": "asthma",
+      "number": "02",
+      "title": "Severe Asthma Phenotypes",
+      "short": "Decoding why some asthma resists every treatment.",
+      "description": "A 1,200-patient longitudinal cohort combining sputum transcriptomics, imaging and wearable spirometry to define endotypes of treatment-resistant asthma and match patients with biologic therapies.",
+      "lead": "prof-mert-arslan",
+      "status": "Active",
+      "funding": "TÜBİTAK 1001",
+      "years": "2019 — 2027",
+      "tags": [
+        "Cohort",
+        "Transcriptomics",
+        "Biologics"
+      ],
+      "color": "#0E9F8E"
+    },
+    {
+      "id": "copd",
+      "number": "03",
+      "title": "COPD & Small Airway Disease",
+      "short": "Catching COPD before the damage is permanent.",
+      "description": "We develop micro-CT and oscillometry based biomarkers that detect small-airway loss years before conventional spirometry, and test them in at-risk smoker and biomass-exposed populations.",
+      "lead": "dr-can-yildiz",
+      "status": "Active",
+      "funding": "Horizon Europe",
+      "years": "2022 — 2028",
+      "tags": [
+        "Imaging",
+        "Biomarkers",
+        "Early detection"
+      ],
+      "color": "#E07A1F"
+    },
+    {
+      "id": "cf",
+      "number": "04",
+      "title": "Cystic Fibrosis & Mucus",
+      "short": "Making mucus move again.",
+      "description": "High-speed video microscopy and rheology to quantify mucociliary transport, combined with CFTR-modulator response testing in nasal epithelial cells from individual patients.",
+      "lead": "dr-zeynep-demir",
+      "status": "Active",
+      "funding": "CF Foundation",
+      "years": "2020 — 2025",
+      "tags": [
+        "CFTR",
+        "Rheology",
+        "Precision medicine"
+      ],
+      "color": "#D6336C"
+    },
+    {
+      "id": "pollution",
+      "number": "05",
+      "title": "Air Pollution & Lung Health",
+      "short": "What the city air does to the airway — cell by cell.",
+      "description": "Exposure chambers and urban sensor networks link PM2.5 and NO₂ peaks to epithelial barrier damage and emergency visits for respiratory disease across the metropolitan area.",
+      "lead": "dr-selin-ozturk",
+      "status": "Active",
+      "funding": "WHO Collaborative",
+      "years": "2023 — 2027",
+      "tags": [
+        "Environment",
+        "Exposure",
+        "Epidemiology"
+      ],
+      "color": "#7048E8"
+    },
+    {
+      "id": "cfd",
+      "number": "06",
+      "title": "Computational Airflow",
+      "short": "Simulating every breath to design better inhalers.",
+      "description": "Patient-specific CFD models built from CT scans predict where inhaled particles deposit, guiding device design and dosing for children and the elderly.",
+      "lead": "dr-baris-celik",
+      "status": "Active",
+      "funding": "Industry partnership",
+      "years": "2021 — 2026",
+      "tags": [
+        "CFD",
+        "Drug delivery",
+        "Modelling"
+      ],
+      "color": "#2F9E44"
+    }
+  ]
+}

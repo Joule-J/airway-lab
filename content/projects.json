@@ -1,0 +1,109 @@
+{
+  "projects": [
+    {
+      "id": "mini-lungs",
+      "date": "2026-11-24",
+      "tag": "Organoids",
+      "program": "epithelium",
+      "image": "",
+      "title": "Growing mini-airways from a single nasal swab",
+      "summary": "A new protocol turns a 10-minute nasal brush into patient-specific airway organoids in under three weeks.",
+      "body": [
+        "Until now, building airway organoids required bronchoscopy — an invasive procedure few patients want. Our team has developed a protocol that starts from a simple nasal brushing performed in the outpatient clinic.",
+        "Basal cells isolated from the brush are expanded on soft hydrogels and then differentiated at an air–liquid interface. Within 18 days the cultures form beating cilia, secrete mucus and respond to inflammatory signals just like the lower airway.",
+        "The method is now being used to test drug responses for patients in our cystic fibrosis and severe asthma programs."
+      ],
+      "team": [
+        "dr-elif-kaya",
+        "emre-koc",
+        "burak-aksoy"
+      ]
+    },
+    {
+      "id": "smart-inhaler",
+      "date": "2026-10-30",
+      "tag": "Engineering",
+      "program": "cfd",
+      "image": "",
+      "title": "A 3D-printed child airway to test inhalers",
+      "summary": "We printed a transparent replica of a 6-year-old's airway to see exactly where inhaled medicine lands.",
+      "body": [
+        "Children often receive inhaler doses designed for adults. Using CT scans and computational fluid dynamics, we reconstructed a paediatric airway and printed it in transparent resin.",
+        "Fluorescent particles released from commercial inhalers show that up to 60% of the dose deposits in the mouth and throat. The results feed directly into new spacer designs being developed with an industry partner."
+      ],
+      "team": [
+        "dr-baris-celik",
+        "kaan-erdem"
+      ]
+    },
+    {
+      "id": "city-air-map",
+      "date": "2026-09-18",
+      "tag": "Environment",
+      "program": "pollution",
+      "image": "",
+      "title": "Mapping the city's air, street by street",
+      "summary": "120 low-cost sensors now stream PM2.5 and NO₂ data that we link to hospital admissions in real time.",
+      "body": [
+        "In partnership with the municipality, we installed 120 air-quality sensors on schools, bus stops and hospitals across the metropolitan area.",
+        "The live dataset lets us see, within hours, how pollution peaks translate into emergency visits for asthma and COPD — and which neighbourhoods are most exposed."
+      ],
+      "team": [
+        "dr-selin-ozturk",
+        "ozan-tas"
+      ]
+    },
+    {
+      "id": "asthma-wearables",
+      "date": "2026-08-02",
+      "tag": "Clinical",
+      "program": "asthma",
+      "image": "",
+      "title": "Night-time breathing, measured at home",
+      "summary": "300 participants in our severe asthma cohort now sleep with a wearable spirometer.",
+      "body": [
+        "Asthma often worsens at night, but clinic visits happen during the day. Our cohort participants now use a wearable device that records breathing patterns and lung function overnight.",
+        "Early analyses reveal distinct nocturnal phenotypes that respond differently to biologic therapies."
+      ],
+      "team": [
+        "prof-mert-arslan",
+        "deniz-aydin"
+      ]
+    },
+    {
+      "id": "cilia-ai",
+      "date": "2026-06-15",
+      "tag": "AI",
+      "program": "cf",
+      "image": "",
+      "title": "Teaching an algorithm to watch cilia beat",
+      "summary": "A deep-learning tool measures ciliary beat frequency in seconds instead of hours.",
+      "body": [
+        "High-speed videos of beating cilia are essential for diagnosing primary ciliary dyskinesia and monitoring cystic fibrosis, but manual analysis takes hours.",
+        "Our open-source tool analyses a video in seconds with expert-level accuracy and is now used by three partner hospitals."
+      ],
+      "team": [
+        "nil-gunes",
+        "dr-zeynep-demir"
+      ]
+    },
+    {
+      "id": "small-airway-atlas",
+      "date": "2026-04-21",
+      "tag": "Single-cell",
+      "program": "copd",
+      "image": "",
+      "title": "Building a cell atlas of the smallest airways",
+      "summary": "Over 400,000 cells profiled to understand where COPD begins.",
+      "body": [
+        "The small airways — less than 2 mm across — are where COPD silently begins. We profiled more than 400,000 individual cells from donor lungs with and without disease.",
+        "The resulting atlas is openly available and has already revealed a population of stressed club cells that disappears early in disease."
+      ],
+      "team": [
+        "dr-ayse-sahin",
+        "dr-can-yildiz",
+        "irem-polat"
+      ]
+    }
+  ]
+}

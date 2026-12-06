@@ -1,0 +1,251 @@
+# Sveltia CMS ayarları — https://sveltiacms.app/en/docs
+# Düzenlenen her şey content/*.json dosyalarına commit olarak kaydedilir.
+
+backend:
+  name: github
+  repo: Joule-J/airway-lab
+  branch: main
+  base_url: https://AUTH-WORKER.workers.dev   # >>> sveltia-cms-auth Worker adresi
+  commit_messages:
+    update: "İçerik güncellendi: {{collection}} / {{slug}}"
+    create: "İçerik eklendi: {{collection}} / {{slug}}"
+    delete: "İçerik silindi: {{collection}} / {{slug}}"
+    uploadMedia: "Dosya yüklendi: {{path}}"
+    deleteMedia: "Dosya silindi: {{path}}"
+
+# Alan adı belli olunca açın:
+# site_url: https://airway-lab.example
+
+# Panelden yüklenen fotoğraflar buraya gider
+media_folder: assets/img/uploads
+public_folder: /assets/img/uploads
+
+collections:
+  - name: content
+    label: Site içeriği
+    icon: article
+    editor:
+      preview: false
+    files:
+
+      # ---------------------------------------------------------------- GENEL
+      - name: site
+        label: Genel bilgiler & ana sayfa
+        icon: home
+        file: content/site.json
+        fields:
+          - { name: name, label: Kısa ad (logo), widget: string }
+          - { name: fullName, label: Tam ad, widget: string }
+          - { name: tagline, label: Slogan, widget: string, required: false }
+          - { name: institution, label: Kurum, widget: string }
+          - { name: city, label: Şehir, widget: string }
+          - { name: email, label: İletişim e-postası, widget: string }
+          - { name: address, label: Adres, widget: string, required: false }
+          - { name: founded, label: Kuruluş yılı, widget: number, value_type: int }
+          - name: social
+            label: Sosyal medya linkleri
+            widget: object
+            collapsed: true
+            fields:
+              - { name: x, label: X (Twitter), widget: string, required: false }
+              - { name: linkedin, label: LinkedIn, widget: string, required: false }
+              - { name: scholar, label: Google Scholar, widget: string, required: false }
+              - { name: github, label: GitHub, widget: string, required: false }
+          - name: mission
+            label: Misyon (ana sayfa)
+            widget: object
+            fields:
+              - { name: statement, label: Misyon cümlesi, widget: text }
+              - name: pillars
+                label: Sütunlar
+                label_singular: Sütun
+                widget: list
+                fields:
+                  - { name: title, label: Başlık, widget: string }
+                  - { name: text, label: Metin, widget: text }
+          - name: now
+            label: Lab'da şu an (ana sayfa)
+            widget: object
+            fields:
+              - { name: updated, label: Güncelleme tarihi (ör. December 2026), widget: string }
+              - { name: summary, label: Özet, widget: text }
+              - name: items
+                label: Maddeler
+                label_singular: Madde
+                widget: list
+                fields:
+                  - { name: label, label: Etiket (ör. Milestone), widget: string }
+                  - { name: text, label: Metin, widget: text }
+          - name: positions
+            label: Açık pozisyonlar
+            label_singular: Pozisyon
+            widget: list
+            required: false
+            fields:
+              - { name: title, label: Başlık, widget: string }
+              - { name: type, label: Tür (ör. Full-time · 4 yrs), widget: string }
+          - name: stats
+            label: İstatistikler
+            label_singular: İstatistik
+            widget: list
+            required: false
+            collapsed: true
+            fields:
+              - { name: value, label: Değer, widget: number, value_type: float }
+              - { name: suffix, label: Sonek (ör. M€), widget: string, required: false }
+              - { name: label, label: Etiket, widget: string }
+              - { name: decimals, label: Ondalık basamak, widget: number, value_type: int, required: false }
+          - { name: keywords, label: Anahtar kelimeler, widget: list, required: false }
+          - { name: piQuote, label: Lab başkanı alıntısı, widget: text, required: false }
+          - { name: partners, label: Partnerler, widget: list, required: false }
+
+      # ------------------------------------------------------------ ARAŞTIRMA
+      - name: research
+        label: Araştırma programları
+        icon: science
+        file: content/research.json
+        fields:
+          - name: programs
+            label: Programlar
+            label_singular: Program
+            widget: list
+            summary: "{{fields.number}} — {{fields.title}}"
+            fields:
+              - { name: id, label: "Kimlik (küçük harf, boşluksuz; değiştirmeyin)", widget: string, pattern: ['^[a-z0-9-]+$', "Sadece küçük harf, rakam ve tire"] }
+              - { name: number, label: Numara (ör. 01), widget: string }
+              - { name: title, label: Başlık, widget: string }
+              - { name: short, label: Kısa açıklama, widget: string }
+              - { name: description, label: Açıklama, widget: text }
+              - name: lead
+                label: Program lideri
+                widget: relation
+                collection: content
+                file: team
+                value_field: "members.*.id"
+                display_fields: ["members.*.name"]
+                search_fields: ["members.*.name"]
+                required: false
+              - { name: status, label: Durum, widget: select, options: [Active, Completed, Planned], default: Active }
+              - { name: funding, label: Fon kaynağı, widget: string, required: false }
+              - { name: years, label: Dönem (ör. 2021 — 2026), widget: string, required: false }
+              - { name: tags, label: Etiketler, widget: list, required: false }
+              - { name: color, label: Renk, widget: color }
+
+      # --------------------------------------------------------------- EKİP
+      - name: team
+        label: Ekip
+        icon: group
+        file: content/team.json
+        fields:
+          - name: members
+            label: Kişiler
+            label_singular: Kişi
+            widget: list
+            summary: "{{fields.name}} — {{fields.role}}"
+            fields:
+              - { name: id, label: "Kimlik (URL'de görünür, ör. dr-ayse-kaya)", widget: string, pattern: ['^[a-z0-9-]+$', "Sadece küçük harf, rakam ve tire"] }
+              - { name: name, label: Ad Soyad (unvanla), widget: string }
+              - { name: role, label: Rol, widget: string }
+              - { name: group, label: Grup, widget: select, options: [Faculty, Postdocs, PhD Students, MSc Students, Staff, Alumni] }
+              - { name: photo, label: Fotoğraf, widget: image, required: false }
+              - { name: focus, label: Araştırma odağı, widget: string, required: false }
+              - { name: bio, label: Kısa biyografi, widget: text, required: false }
+              - name: programs
+                label: Programlar
+                widget: relation
+                collection: content
+                file: research
+                multiple: true
+                required: false
+                value_field: "programs.*.id"
+                display_fields: ["programs.*.title"]
+                search_fields: ["programs.*.title"]
+              - { name: education, label: Eğitim, label_singular: Satır, widget: list, required: false }
+              - { name: email, label: E-posta, widget: string, required: false }
+              - { name: orcid, label: ORCID linki, widget: string, required: false }
+              - { name: scholar, label: Google Scholar linki, widget: string, required: false }
+
+      # ----------------------------------------------------------- YAYINLAR
+      - name: publications
+        label: Yayınlar
+        icon: menu_book
+        file: content/publications.json
+        fields:
+          - name: publications
+            label: Yayınlar
+            label_singular: Yayın
+            widget: list
+            summary: "{{fields.year}} — {{fields.title}}"
+            hint: "Yazarları 'Soyad A' formatında yazın (ör. Koç E); kişi profillerine otomatik bağlanır."
+            fields:
+              - { name: year, label: Yıl, widget: number, value_type: int }
+              - { name: title, label: Başlık, widget: string }
+              - { name: authors, label: "Yazarlar (ör. Koç E, Şahin A, Kaya E)", widget: string }
+              - { name: journal, label: Dergi, widget: string }
+              - name: tags
+                label: Programlar
+                widget: relation
+                collection: content
+                file: research
+                multiple: true
+                required: false
+                value_field: "programs.*.id"
+                display_fields: ["programs.*.title"]
+                search_fields: ["programs.*.title"]
+              - { name: doi, label: DOI / link, widget: string, required: false }
+              - { name: featured, label: Öne çıkan, widget: boolean, required: false, default: false }
+
+      # ------------------------------------------------------------ PROJELER
+      - name: projects
+        label: Projeler / haberler
+        icon: newspaper
+        file: content/projects.json
+        fields:
+          - name: projects
+            label: Projeler
+            label_singular: Proje
+            widget: list
+            summary: "{{fields.date}} — {{fields.title}}"
+            fields:
+              - { name: id, label: "Kimlik (URL'de görünür, ör. mini-lungs)", widget: string, pattern: ['^[a-z0-9-]+$', "Sadece küçük harf, rakam ve tire"] }
+              - { name: date, label: Tarih, widget: datetime, type: date, default: "{{now}}" }
+              - { name: title, label: Başlık, widget: string }
+              - { name: tag, label: Etiket (ör. Organoids), widget: string }
+              - name: program
+                label: Program
+                widget: relation
+                collection: content
+                file: research
+                required: false
+                value_field: "programs.*.id"
+                display_fields: ["programs.*.title"]
+                search_fields: ["programs.*.title"]
+              - { name: image, label: Kapak görseli (boşsa otomatik çizilir), widget: image, required: false }
+              - { name: summary, label: Özet, widget: text }
+              - { name: body, label: Paragraflar, label_singular: Paragraf, widget: list, field: { name: paragraph, label: Paragraf, widget: text } }
+              - name: team
+                label: Ekip
+                widget: relation
+                collection: content
+                file: team
+                multiple: true
+                required: false
+                value_field: "members.*.id"
+                display_fields: ["members.*.name"]
+                search_fields: ["members.*.name"]
+
+      # ------------------------------------------------------------- DUYURULAR
+      - name: news
+        label: Kısa duyurular
+        icon: campaign
+        file: content/news.json
+        fields:
+          - name: news
+            label: Duyurular
+            label_singular: Duyuru
+            widget: list
+            summary: "{{fields.date}} — {{fields.title}}"
+            fields:
+              - { name: date, label: Tarih, widget: datetime, type: date, default: "{{now}}" }
+              - { name: title, label: Başlık, widget: string }
+              - { name: tag, label: Etiket, widget: string }

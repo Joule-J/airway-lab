@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>People — AIRWAY Lab</title>
+  <meta name="description" content="Researchers, students and staff of the Airway & Respiratory Research Laboratory.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="team" id="top">
+<main id="page">
+
+  <section class="page-hero">
+    <div class="page-hero__rings" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="container">
+      <div class="crumbs mono"><a href="index.html">Home</a><span>/</span><span>People</span></div>
+      <div class="page-hero__grid">
+        <h1 class="d-1 split">The people<br><em>behind it.</em></h1>
+        <p class="lead" data-reveal><span data-team-count>15</span> pulmonologists, biologists, engineers and data scientists — working on one bench, one cohort and one codebase.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0"><div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--ink);padding-top:20px;margin-bottom:40px">
+      <span class="mono muted">Filter by group</span>
+      <div class="filters" data-filters></div>
+    </div>
+    <div class="team-grid" data-team></div>
+  </div></section>
+
+  <section class="section section--soft"><div class="container">
+    <div class="split-2" style="align-items:center">
+      <div>
+        <span class="mono label">Careers</span>
+        <h2 class="d-2 split" style="margin:20px 0 24px">Want to<br><em>join us?</em></h2>
+        <p class="lead">We are always looking for curious PhD students, postdocs and engineers. Send a short CV and a paragraph about what you'd like to work on.</p>
+      </div>
+      <div data-positions></div>
+    </div>
+  </div></section>
+
+</main>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/airway.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
