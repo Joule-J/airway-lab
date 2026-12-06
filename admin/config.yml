@@ -18,7 +18,7 @@ backend:
 
 # Panelden yüklenen fotoğraflar buraya gider
 media_folder: assets/img/uploads
-public_folder: /assets/img/uploads
+public_folder: assets/img/uploads   # göreli: hem kök alan adında hem /airway-lab/ altında çalışır
 
 collections:
   - name: content
