@@ -20,6 +20,7 @@ window.Airway = { mount(canvas) {
   const RADIUS = 60, PUSH = 16;   // small, local: points just slip away from the cursor tip
   const INK = "11,11,12";
   const LEVELS = 6; // depth shading buckets
+  const AIR = "rgba(214,120,110,0.7)"; // oxygen / blood tracers: soft red, not black
 
   let W = 0, H = 0, DPR = 1;
   let U = 0, CX = 0, TY = 0, MIDY = 0, T = 0, carina = { x: 0, y: 0 };
@@ -125,9 +126,16 @@ window.Airway = { mount(canvas) {
       }
     };
     const fn = mobile ? 90 : 150;
-    fissure(-1, [0.47, 0.40], [0.34, 0.58], [0.20, 0.76], fn);            // right oblique
-    fissure(-1, [0.095, 0.47], [0.26, 0.49], [0.43, 0.505], fn * 0.55);   // right horizontal → middle lobe
-    fissure(1, [0.43, 0.30], [0.33, 0.58], [0.24, 0.89], fn);             // left oblique
+    // right oblique: from high on the lateral (costal) border down to the base, near the front-medial corner
+    const rOb = [[0.445, 0.25], [0.29, 0.47], [0.175, 0.785]];
+    fissure(-1, ...rOb, fn);
+    // right horizontal: starts ON the oblique fissure and runs slightly downward to the medial border,
+    // cutting off the middle lobe (wedge between the two fissures, front-medial-lower)
+    const qb = (t, i) => (1 - t) * (1 - t) * rOb[0][i] + 2 * (1 - t) * t * rOb[1][i] + t * t * rOb[2][i];
+    const hx = qb(0.3, 0), hy = qb(0.3, 1);
+    fissure(-1, [hx, hy], [0.25, hy + 0.06], [0.1, 0.53], fn * 0.5);
+    // left oblique: lateral border high up → base just lateral to the lingula (2 lobes, no horizontal fissure)
+    fissure(1, [0.40, 0.26], [0.31, 0.56], [0.205, 0.88], fn);
     // pleural outline: denser points along the lung edges
     lungs.forEach(path => {
       for (let i = 0; i < (mobile ? 700 : 1200); i++) {
@@ -358,9 +366,9 @@ window.Airway = { mount(canvas) {
         let k = 0; while (k < q.path.length - 1 && q.cum[k + 1] < d) k++;
         const s = q.path[k], f = Math.min(1, (d - q.cum[k]) / ((q.cum[k + 1] - q.cum[k]) || 1));
         const p = project(s.x1 + (s.x2 - s.x1) * f, s.y1 + (s.y2 - s.y1) * f, s.z1 + (s.z2 - s.z1) * f);
-        ctx.rect(p.x - 1.7, p.y - 1.7, 3.4, 3.4);
+        ctx.rect(p.x - 1.4, p.y - 1.4, 2.8, 2.8);
       }
-      ctx.fillStyle = fills[LEVELS - 1]; ctx.fill();
+      ctx.fillStyle = AIR; ctx.fill();
     }
   }
 

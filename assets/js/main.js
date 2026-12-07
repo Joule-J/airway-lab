@@ -374,9 +374,7 @@
       <span class="mono muted">Share</span>
       <button class="share__btn" data-share>${icon.share}<span>Share</span></button>
       <button class="share__btn" data-copy>${icon.link}<span>Copy link</span></button>
-      <a class="share__btn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}"><b>X</b><span>Post</span></a>
-      <a class="share__btn" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}"><b>in</b><span>LinkedIn</span></a>
-      <a class="share__btn" href="mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(text + "\n\n" + url)}"><b>@</b><span>Email</span></a>
+      <a class="share__btn" href="mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(text + "\n\n" + url)}">${ico.mail}<span>Email</span></a>
     </div>`;
   function wireShare(title, text, url) {
     const toast = msg => {

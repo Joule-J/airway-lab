@@ -14,8 +14,9 @@
   --accent-soft: rgba(11, 11, 12, 0.06);
   --tissue: #e7b4ad;          /* akciğer dokusu tonu */
 
-  --f-display: Arial, "Helvetica Neue", Helvetica, sans-serif;
-  --f-sans: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  /* nature.com style: serif headlines (Harding there → free Source Serif 4 here), system sans for text */
+  --f-display: "Source Serif 4", Harding, Palatino, "Palatino Linotype", Georgia, serif;
+  --f-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
   --f-serif: var(--f-display);
   --f-mono: ui-monospace, "SF Mono", Menlo, monospace;
 
@@ -86,9 +87,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .logo__sub { font-size: 12px; color: var(--muted); }
 .nav { display: flex; gap: 32px; align-items: center; }
 .nav a, .header__cta { position: relative; padding: 6px 0; font-size: 14px; font-weight: 500; color: var(--ink-2); transition: color .25s; }
-.nav a::after, .header__cta::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .45s var(--ease); }
+.nav a::after, .header__cta::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: center; transition: transform .45s var(--ease); }
 .nav a:hover, .header__cta:hover, .nav a.is-active { color: var(--ink); }
-.nav a:hover::after, .header__cta:hover::after, .nav a.is-active::after { transform: scaleX(1); transform-origin: left; }
+.nav a:hover::after, .header__cta:hover::after, .nav a.is-active::after { transform: scaleX(1); transform-origin: center; }
 .header__cta { color: var(--ink); }
 .header__cta::after { transform: scaleX(1); opacity: .35; }
 .header__cta:hover::after { opacity: 1; }
@@ -628,21 +629,38 @@ body { background: #fff; }
 /* side-by-side hero: keep the copy column narrow enough to clear the lungs */
 @media (min-width: 1001px) { .hero--split .hero__copy { max-width: min(640px, 40vw); } }
 
-/* ---------- Contact page ---------- */
-.cpage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(20px, 3vw, 40px); border-top: 1px solid var(--ink); padding-top: 40px; }
-.cpage__cards { display: grid; gap: 16px; align-content: start; }
-.ccard { position: relative; display: grid; gap: 8px; justify-items: start; padding: 28px; border-radius: var(--radius); background: var(--bg-soft); }
-.ccard__ico { position: absolute; top: 24px; right: 24px; width: 20px; height: 20px; color: var(--muted); }
+/* ---------- Contact page: compact, fits one screen on a laptop ---------- */
+.page-hero--compact { padding-top: calc(var(--header-h) + clamp(40px, 7vh, 80px)); padding-bottom: clamp(32px, 5vh, 56px); }
+.page-hero--compact .page-hero__grid { margin-top: 14px; align-items: end; }
+.page-hero--compact .d-1 { font-size: clamp(32px, 3.6vw, 52px); }
+.page-hero--compact .lead { font-size: 15px; }
+.cpage-section { padding-bottom: clamp(32px, 5vh, 64px); }
+.cpage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 16px; border-top: 1px solid var(--ink); padding-top: 20px; }
+.cpage__cards { display: grid; gap: 12px; align-content: start; }
+.ccard { position: relative; display: grid; gap: 4px; justify-items: start; padding: 18px 22px; border-radius: var(--radius); background: var(--bg-soft); }
+.ccard__ico { position: absolute; top: 18px; right: 20px; width: 18px; height: 18px; color: var(--muted); }
 .ccard__ico svg { width: 100%; height: 100%; }
-.ccard__big { font-family: var(--f-display); font-size: clamp(20px, 2vw, 26px); font-weight: 600; letter-spacing: -0.02em; word-break: break-word; }
+.ccard__big { font-family: var(--f-display); font-size: clamp(18px, 1.6vw, 22px); font-weight: 600; letter-spacing: -0.02em; word-break: break-word; }
 .ccard__big:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-.ccard__addr { margin: 0 0 8px; color: var(--ink-2); line-height: 1.6; }
-.ccard__addr strong { color: var(--ink); font-size: 17px; }
-.ccard__actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
+.ccard__addr { margin: 0 0 4px; color: var(--ink-2); line-height: 1.5; font-size: 14px; }
+.ccard__addr strong { color: var(--ink); font-size: 15.5px; }
+.ccard__actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.ccard__actions .btn { padding: 10px 16px; }
 .ccard__actions .btn svg { width: 14px; height: 14px; }
-.cpage__map { border-radius: var(--radius); overflow: hidden; background: var(--bg-soft); min-height: 420px; }
-.cpage__map iframe { display: block; width: 100%; height: 100%; min-height: 420px; border: 0; filter: grayscale(1) contrast(1.05); }
-@media (max-width: 860px) { .cpage { grid-template-columns: 1fr; } .cpage__map, .cpage__map iframe { min-height: 320px; } }
+.ccard .link-arrow { padding-bottom: 2px; font-size: 14px; }
+.cpage__map { border-radius: var(--radius); overflow: hidden; background: var(--bg-soft); min-height: 300px; position: relative; }
+.cpage__map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: grayscale(1) contrast(1.05); }
+@media (max-width: 860px) { .cpage { grid-template-columns: 1fr; } .cpage__map { min-height: 300px; } }
+@media (min-width: 861px) and (max-height: 720px) {
+  .page-hero--compact { padding-top: calc(var(--header-h) + 32px); padding-bottom: 28px; }
+  .page-hero--compact .page-hero__grid { margin-top: 8px; }
+  .page-hero--compact .d-1 { font-size: 38px; }
+  .cpage { padding-top: 14px; gap: 12px; }
+  .cpage__cards { gap: 10px; }
+  .ccard { padding: 14px 20px; }
+  .ccard__actions { margin-top: 4px; }
+  .cpage__map { min-height: 260px; }
+}
 .contact__copy { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink-2); padding: 6px 10px; border-radius: 99px; border: 1px solid var(--line-strong); flex: none; transition: background .25s, color .25s; }
 .contact__copy:hover { color: var(--ink); background: #fff; }
 .contact__copy.is-done { background: var(--ink); color: #fff; border-color: var(--ink); }
@@ -689,3 +707,24 @@ body { background: #fff; }
   .tier__row { gap: 28px 12px; }
   .tier__row .member, .tier--students .tier__row .member, .tier--staff .tier__row .member, .tier--alumni .tier__row .member { width: calc(50% - 6px); }
 }
+
+/* ---------- typography: nature.com-like (serif headlines, sans text) ---------- */
+body { font-size: 16px; line-height: 1.6; }
+.d-1, .d-2, .d-3, .d-4, .statement, .pi__quote, .ritem__title, .pub__title, .director__name, .marquee__item { letter-spacing: -0.012em; }
+.d-1, .d-2, .director__name { font-weight: 700; }
+/* card and slide titles are serif on nature.com too */
+.pcard__title, .nslide__title, .member__name, .contact__title { font-family: var(--f-display); font-weight: 700; letter-spacing: -0.01em; }
+/* UI bits stay in the sans */
+.mobile-menu nav a, .ccard__big, .stat__value, .hero__facts strong { font-family: var(--f-sans); }
+
+/* ---------- tighter page headers & lists (titles took too much room) ---------- */
+.page-hero { padding-top: calc(var(--header-h) + clamp(28px, 3.5vw, 52px)); padding-bottom: clamp(24px, 3vw, 40px); }
+.page-hero__grid { margin-top: 16px; gap: 32px; }
+.page-hero .d-1 { font-size: clamp(30px, 3.3vw, 48px); line-height: 1.08; }
+.page-hero .lead { font-size: clamp(15px, 1.1vw, 17px); line-height: 1.6; }
+.section { padding-block: clamp(44px, 5.5vw, 84px); }
+.section--tight { padding-block: clamp(40px, 5vw, 72px); }
+.d-2 { font-size: clamp(26px, 2.6vw, 38px); }
+.ritem__head { padding: 20px 0; }
+.ritem__title { font-size: clamp(19px, 1.7vw, 25px); }
+
