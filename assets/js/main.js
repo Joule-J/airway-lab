@@ -107,13 +107,6 @@
     const place = L.addressName || L.institution;
     document.body.insertAdjacentHTML("afterbegin", `
       <header class="header">
-        <div class="topbar"><div class="container topbar__in">
-          <a class="topbar__item" href="${mapsUrl()}" target="_blank" rel="noopener">${ico.pin}<span>${esc(place)} · ${esc(L.city)}</span></a>
-          <span class="topbar__right">
-            ${L.phone ? `<a class="topbar__item" href="${telHref(L.phone)}">${ico.phone}<span>${esc(L.phone)}</span></a>` : ""}
-            <a class="topbar__item" href="mailto:${esc(L.email)}">${ico.mail}<span>${esc(L.email)}</span></a>
-          </span>
-        </div></div>
         <div class="container header__in">
           <a href="./" class="logo" aria-label="${esc(L.name)} home">${logoMark}
             <span class="logo__text"><span class="logo__name">${esc(L.name)} Lab</span><span class="logo__sub">Respiratory Research</span></span></a>

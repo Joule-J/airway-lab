@@ -22,8 +22,7 @@
   --pad: clamp(20px, 4vw, 64px);
   --max: 1120px;
   --nav-h: 68px;
-  --topbar-h: 34px;
-  --header-h: calc(var(--nav-h) + var(--topbar-h));
+  --header-h: var(--nav-h);
   --radius: 14px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
@@ -628,21 +627,6 @@ body { background: #fff; }
 @media (min-width: 901px) { .sec-head .link-arrow { justify-self: end; } }
 /* side-by-side hero: keep the copy column narrow enough to clear the lungs */
 @media (min-width: 1001px) { .hero--split .hero__copy { max-width: min(640px, 40vw); } }
-
-/* ---------- top info bar (inside the fixed header) ---------- */
-.topbar { height: var(--topbar-h); background: var(--ink); color: rgba(255,255,255,.72); font-size: 12px; overflow: hidden; }
-.header .topbar .container { max-width: none; }
-.topbar__in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.topbar__right { display: flex; gap: 24px; }
-.topbar__item { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; transition: color .25s; }
-.topbar__item:hover { color: #fff; }
-.topbar__item svg { width: 13px; height: 13px; flex: none; }
-/* scrolled: the info bar slides away, only the nav row stays */
-.header.is-scrolled { transform: translateY(calc(-1 * var(--topbar-h))); }
-@media (max-width: 760px) {
-  :root { --topbar-h: 0px; }
-  .topbar { display: none; }
-}
 
 /* ---------- Contact page ---------- */
 .cpage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(20px, 3vw, 40px); border-top: 1px solid var(--ink); padding-top: 40px; }
