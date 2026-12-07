@@ -753,26 +753,79 @@
     const topics = [["all", "All programs"], ...L.research.map(r => [r.id, r.title])];
     let year = "All", topic = new URLSearchParams(location.search).get("topic") || "all", q = "";
 
-    $("[data-years]").innerHTML = years.map(y => `<button class="chip ${y === "All" ? "is-active" : ""}" data-y="${y}">${y}</button>`).join("");
-    $("[data-topic]").innerHTML = topics.map(([id, t]) => `<option value="${esc(id)}" ${id === topic ? "selected" : ""}>${esc(t)}</option>`).join("");
+    if (!topics.some(([id]) => id === topic)) topic = "all";
+    $("[data-years]").innerHTML = years.map(y => `<button class="ytab ${y === "All" ? "is-active" : ""}" data-y="${y}">${y}</button>`).join("");
+    const label = id => (topics.find(([k]) => k === id) || topics[0])[1];
+    const dd = $("[data-topic]");
+    dd.innerHTML = `
+      <button class="dd__btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Research program">
+        <span class="dd__val">${esc(label(topic))}</span>
+        <svg class="dd__chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>
+      </button>
+      <ul class="dd__menu" role="listbox">${topics.map(([id, t]) => `<li role="option" tabindex="-1" data-v="${esc(id)}" aria-selected="${id === topic}">${esc(t)}</li>`).join("")}</ul>`;
     $("[data-pubs]").innerHTML = L.publications.map(pubRow).join("");
     $$("[data-pub-count]").forEach(e => (e.textContent = L.publications.length));
 
-    const apply = () => {
+    const list = $("[data-pubs]");
+    // keep a minimum list height so the footer doesn't jump right up when few papers match,
+    // but cap it (≈4 rows / 45% of the screen) so the empty gap stays small
+    const lockHeight = () => {
+      list.style.minHeight = "";
+      const row = ($(".pub", list) || list).offsetHeight || 100;
+      list.style.minHeight = Math.min(list.offsetHeight, row * 4, innerHeight * 0.45) + "px";
+    };
+    const filter = () => {
       let n = 0;
-      $$("[data-pubs] .pub").forEach(el => {
+      $$(".pub", list).forEach(el => {
         const ok = (year === "All" || el.dataset.year === String(year)) &&
           (topic === "all" || el.dataset.tags.split(" ").includes(topic)) &&
           (!q || el.textContent.toLowerCase().includes(q));
-        el.classList.toggle("is-hidden", !ok); if (ok) { n++; el.classList.add("is-in"); }
+        el.classList.toggle("is-hidden", !ok);
+        if (ok) { el.classList.add("is-in"); el.style.setProperty("--i", n++); }
       });
       $("[data-shown]").textContent = n;
     };
-    $$("[data-years] .chip").forEach(c => c.addEventListener("click", () => {
-      $$("[data-years] .chip").forEach(x => x.classList.toggle("is-active", x === c)); year = c.dataset.y; apply();
+    // smooth change: old rows fade out, then the new rows rise in one after another
+    let swapT = null, first = true;
+    const apply = () => {
+      if (first || reduced) { first = false; filter(); return; }
+      clearTimeout(swapT);
+      list.classList.add("is-swapping");
+      swapT = setTimeout(() => {
+        filter();
+        list.classList.remove("is-swapping");
+        list.classList.add("is-entering");
+        requestAnimationFrame(() => requestAnimationFrame(() => list.classList.remove("is-entering")));
+      }, 180);
+    };
+    $$("[data-years] .ytab").forEach(c => c.addEventListener("click", () => {
+      $$("[data-years] .ytab").forEach(x => x.classList.toggle("is-active", x === c)); year = c.dataset.y; apply();
     }));
-    $("[data-topic]").addEventListener("change", e => { topic = e.target.value; apply(); });
+
+    // program dropdown in the site's own style (instead of the browser's native list)
+    const btn = $(".dd__btn", dd), opts = $$(".dd__menu li", dd);
+    const setOpen = on => { dd.classList.toggle("is-open", on); btn.setAttribute("aria-expanded", on); if (on) (opts.find(o => o.getAttribute("aria-selected") === "true") || opts[0]).focus(); };
+    const choose = o => {
+      topic = o.dataset.v; $(".dd__val", dd).textContent = o.textContent;
+      opts.forEach(x => x.setAttribute("aria-selected", x === o)); setOpen(false); btn.focus(); apply();
+    };
+    btn.addEventListener("click", () => setOpen(!dd.classList.contains("is-open")));
+    opts.forEach(o => o.addEventListener("click", () => choose(o)));
+    dd.addEventListener("keydown", e => {
+      const i = opts.indexOf(document.activeElement);
+      if (e.key === "Escape") { setOpen(false); btn.focus(); }
+      else if (e.key === "ArrowDown") { e.preventDefault(); if (!dd.classList.contains("is-open")) setOpen(true); else opts[Math.min(opts.length - 1, i + 1)].focus(); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); if (i > 0) opts[i - 1].focus(); }
+      else if ((e.key === "Enter" || e.key === " ") && i >= 0) { e.preventDefault(); choose(opts[i]); }
+    });
+    listen(document, "click", e => { if (!dd.contains(e.target)) setOpen(false); });
     $("[data-search]").addEventListener("input", e => { q = e.target.value.trim().toLowerCase(); apply(); });
+    // measure with every paper visible, then filter
+    lockHeight();
+    listen(window, "resize", () => {
+      $$(".pub", list).forEach(el => el.classList.remove("is-hidden"));
+      lockHeight(); filter();
+    });
     apply();
   }
 

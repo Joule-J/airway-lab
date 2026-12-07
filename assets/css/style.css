@@ -790,3 +790,37 @@ body { font-size: 16px; line-height: 1.6; }
 .paper__refs ol { margin: 0; padding-left: 1.4em; display: grid; gap: 10px; }
 .paper__refs li { font-size: 14px; line-height: 1.55; color: var(--ink-2); scroll-margin-top: calc(var(--header-h) + 24px); }
 .paper__refs li:target { background: var(--bg-soft); border-radius: 6px; }
+
+/* ---------- Publications: year tabs (header-style underline) + custom program dropdown ---------- */
+.pub-tools [data-years] { gap: 22px; }
+.ytab { position: relative; padding: 6px 0; font-size: 14.5px; color: var(--ink-2); transition: color .25s; font-variant-numeric: tabular-nums; }
+.ytab::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: center; transition: transform .45s var(--ease); }
+.ytab:hover { color: var(--ink); }
+.ytab:hover::after, .ytab.is-active::after { transform: scaleX(1); }
+.ytab.is-active { color: var(--ink); font-weight: 700; }
+
+.dd { position: relative; min-width: 240px; }
+.dd__btn {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: var(--bg); border: 1px solid var(--line-strong); border-radius: 99px; padding: 9px 14px 9px 16px;
+  font-size: 14px; text-align: left; transition: border-color .25s;
+}
+.dd__btn:hover, .dd.is-open .dd__btn { border-color: var(--ink); }
+.dd__val { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dd__chev { width: 14px; height: 14px; flex: none; color: var(--ink-2); transition: transform .3s var(--ease); }
+.dd.is-open .dd__chev { transform: rotate(180deg); }
+.dd__menu {
+  position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; min-width: 100%; width: max-content; max-width: 340px;
+  margin: 0; padding: 6px; list-style: none; background: var(--bg); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 18px 40px -18px rgba(11,11,12,.28);
+  opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .2s, transform .25s var(--ease), visibility .2s;
+}
+.dd.is-open .dd__menu { opacity: 1; visibility: visible; transform: none; }
+.dd__menu li { padding: 9px 12px; border-radius: 9px; font-size: 14px; color: var(--ink-2); cursor: pointer; outline: none; }
+.dd__menu li:hover, .dd__menu li:focus { background: var(--bg-soft); color: var(--ink); }
+.dd__menu li[aria-selected="true"] { color: var(--ink); font-weight: 700; }
+
+/* Publications: smooth filtering (rows fade out, then rise in one after another) */
+.pubs .pub { --dl: calc(min(var(--i, 0), 10) * 35ms); transition: opacity .3s ease var(--dl), transform .5s var(--ease) var(--dl), background .25s; }
+.pubs.is-swapping .pub { --dl: 0s; opacity: 0; transform: translateY(-6px); }
+.pubs.is-entering .pub:not(.is-hidden) { opacity: 0; transform: translateY(12px); transition: none; }
