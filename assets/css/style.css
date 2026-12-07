@@ -21,7 +21,9 @@
 
   --pad: clamp(20px, 4vw, 64px);
   --max: 1120px;
-  --header-h: 68px;
+  --nav-h: 68px;
+  --topbar-h: 34px;
+  --header-h: calc(var(--nav-h) + var(--topbar-h));
   --radius: 14px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
@@ -71,10 +73,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .header {
   position: fixed; inset: 0 0 auto 0; z-index: 100; height: var(--header-h);
   background: #fff; /* solid: a backdrop blur over the animated lungs was re-computed every frame */
-  border-bottom: 1px solid transparent; transition: border-color .3s;
+  border-bottom: 1px solid transparent; transition: border-color .3s, transform .45s var(--ease);
 }
 .header.is-scrolled { border-color: var(--line); }
-.header__in { height: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; }
+.header__in { height: var(--nav-h); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; }
 .header__in > .logo { grid-column: 1; justify-self: start; }
 .header__in > .nav { grid-column: 2; justify-self: center; }
 .header__in > .header__cta, .header__in > .menu-btn { grid-column: 3; grid-row: 1; justify-self: end; }
@@ -626,3 +628,80 @@ body { background: #fff; }
 @media (min-width: 901px) { .sec-head .link-arrow { justify-self: end; } }
 /* side-by-side hero: keep the copy column narrow enough to clear the lungs */
 @media (min-width: 1001px) { .hero--split .hero__copy { max-width: min(640px, 40vw); } }
+
+/* ---------- top info bar (inside the fixed header) ---------- */
+.topbar { height: var(--topbar-h); background: var(--ink); color: rgba(255,255,255,.72); font-size: 12px; overflow: hidden; }
+.header .topbar .container { max-width: none; }
+.topbar__in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.topbar__right { display: flex; gap: 24px; }
+.topbar__item { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; transition: color .25s; }
+.topbar__item:hover { color: #fff; }
+.topbar__item svg { width: 13px; height: 13px; flex: none; }
+/* scrolled: the info bar slides away, only the nav row stays */
+.header.is-scrolled { transform: translateY(calc(-1 * var(--topbar-h))); }
+@media (max-width: 760px) {
+  :root { --topbar-h: 0px; }
+  .topbar { display: none; }
+}
+
+/* ---------- Contact page ---------- */
+.cpage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(20px, 3vw, 40px); border-top: 1px solid var(--ink); padding-top: 40px; }
+.cpage__cards { display: grid; gap: 16px; align-content: start; }
+.ccard { position: relative; display: grid; gap: 8px; justify-items: start; padding: 28px; border-radius: var(--radius); background: var(--bg-soft); }
+.ccard__ico { position: absolute; top: 24px; right: 24px; width: 20px; height: 20px; color: var(--muted); }
+.ccard__ico svg { width: 100%; height: 100%; }
+.ccard__big { font-family: var(--f-display); font-size: clamp(20px, 2vw, 26px); font-weight: 600; letter-spacing: -0.02em; word-break: break-word; }
+.ccard__big:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.ccard__addr { margin: 0 0 8px; color: var(--ink-2); line-height: 1.6; }
+.ccard__addr strong { color: var(--ink); font-size: 17px; }
+.ccard__actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
+.ccard__actions .btn svg { width: 14px; height: 14px; }
+.cpage__map { border-radius: var(--radius); overflow: hidden; background: var(--bg-soft); min-height: 420px; }
+.cpage__map iframe { display: block; width: 100%; height: 100%; min-height: 420px; border: 0; filter: grayscale(1) contrast(1.05); }
+@media (max-width: 860px) { .cpage { grid-template-columns: 1fr; } .cpage__map, .cpage__map iframe { min-height: 320px; } }
+.contact__copy { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink-2); padding: 6px 10px; border-radius: 99px; border: 1px solid var(--line-strong); flex: none; transition: background .25s, color .25s; }
+.contact__copy:hover { color: var(--ink); background: #fff; }
+.contact__copy.is-done { background: var(--ink); color: #fff; border-color: var(--ink); }
+.contact__copy svg { width: 13px; height: 13px; }
+
+/* ---------- footer: brand · visit · contact · explore ---------- */
+.site-footer { padding-block: clamp(48px, 6vw, 72px) 28px; background: var(--bg-soft); border-top: 0; }
+.sf__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr .8fr; gap: clamp(28px, 4vw, 56px); }
+.sf__tag { margin: 18px 0 0; max-width: 300px; color: var(--ink-2); }
+.sf__col { display: grid; gap: 10px; align-content: start; }
+.sf__col p { margin: 0; color: var(--ink-2); line-height: 1.6; }
+.sf__col p strong { color: var(--ink); font-weight: 600; }
+.sf__col p a:hover { color: var(--ink); }
+.sf__link { display: inline-flex; align-items: center; gap: 6px; width: fit-content; font-weight: 500; border-bottom: 1px solid var(--line-strong); padding-bottom: 2px; transition: border-color .25s; }
+.sf__link:hover { border-color: var(--ink); }
+.sf__link svg { width: 12px; height: 12px; }
+.site-footer .sf__nav { display: grid; gap: 8px; }
+.sf__bottom { margin-top: clamp(36px, 5vw, 56px); }
+@media (max-width: 900px) { .sf__grid { grid-template-columns: 1fr 1fr; } .sf__brand { grid-column: 1 / -1; } }
+@media (max-width: 520px) { .sf__grid { grid-template-columns: 1fr; } }
+
+/* ---------- People: tiers (director → faculty → students → staff → alumni) ---------- */
+.tiers { display: grid; gap: 0; border-top: 1px solid var(--ink); }
+.tier { position: relative; padding: 28px 0 clamp(48px, 6vw, 80px); }
+.tier__head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 14px; margin-bottom: 32px; border-bottom: 1px solid var(--line); }
+.tier__row { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 36px 20px; }
+.tier__row .member { width: 200px; }
+.tier--students .tier__row .member, .tier--staff .tier__row .member { width: 180px; }
+.tier--alumni .tier__row .member { width: 160px; }
+.tier--alumni .member__photo { opacity: .85; }
+
+.director { display: grid; grid-template-columns: minmax(200px, 300px) minmax(0, 560px); justify-content: start; gap: clamp(28px, 5vw, 64px); align-items: center; }
+.director__photo { aspect-ratio: 4/5; border-radius: var(--radius); overflow: hidden; background: var(--bg-soft); }
+.director__photo img, .director__photo svg { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+.director:hover .director__photo img, .director:hover .director__photo svg { transform: scale(1.03); }
+.director__body { display: grid; gap: 12px; justify-items: start; }
+.director__name { margin: 0; font-family: var(--f-display); font-size: clamp(30px, 3.4vw, 46px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; }
+.director__focus { margin: 0; font-size: 17px; color: var(--ink); }
+.director__bio { margin: 0; color: var(--ink-2); line-height: 1.65; }
+.director .link-arrow { margin-top: 8px; }
+@media (max-width: 720px) {
+  .director { grid-template-columns: 1fr; }
+  .director__photo { max-width: 260px; }
+  .tier__row { gap: 28px 12px; }
+  .tier__row .member, .tier--students .tier__row .member, .tier--staff .tier__row .member, .tier--alumni .tier__row .member { width: calc(50% - 6px); }
+}

@@ -40,7 +40,9 @@ collections:
           - { name: institution, label: Kurum, widget: string }
           - { name: city, label: Şehir, widget: string }
           - { name: email, label: İletişim e-postası, widget: string }
+          - { name: addressName, label: Adres başlığı (ör. hastane adı), widget: string, required: false }
           - { name: address, label: Adres, widget: string, required: false }
+          - { name: phone, label: Telefon, widget: string, required: false }
           - { name: founded, label: Kuruluş yılı, widget: number, value_type: int }
           - name: social
             label: Sosyal medya linkleri
@@ -149,7 +151,7 @@ collections:
               - { name: id, label: "Kimlik (URL'de görünür, ör. dr-ayse-kaya)", widget: string, pattern: ['^[a-z0-9-]+$', "Sadece küçük harf, rakam ve tire"] }
               - { name: name, label: Ad Soyad (unvanla), widget: string }
               - { name: role, label: Rol, widget: string }
-              - { name: group, label: Grup, widget: select, options: [Faculty, Postdocs, PhD Students, MSc Students, Staff, Alumni] }
+              - { name: group, label: Grup, widget: select, options: [Lab Director, Faculty, Postdocs, PhD Students, MSc Students, Staff, Alumni] }
               - { name: photo, label: Fotoğraf, widget: image, required: false }
               - { name: focus, label: Araştırma odağı, widget: string, required: false }
               - { name: bio, label: Kısa biyografi, widget: text, required: false }

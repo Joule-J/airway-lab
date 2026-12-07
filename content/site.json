@@ -3,9 +3,11 @@
   "fullName": "Airway & Respiratory Research Laboratory",
   "tagline": "We study how we breathe — so more people can.",
   "institution": "Faculty of Medicine, Example University",
-  "city": "İzmir, Türkiye",
+  "city": "İstanbul, Türkiye",
   "email": "contact@airway-lab.example",
-  "address": "Building C, Floor 3 · Example University Campus · 35000 İzmir",
+  "addressName": "Koç University Hospital",
+  "address": "Davutpaşa Caddesi No:4, 34010 Topkapı · Zeytinburnu, İstanbul",
+  "phone": "+90 850 250 8 250",
   "founded": 2012,
   "social": {
     "x": "#",

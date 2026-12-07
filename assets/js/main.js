@@ -94,31 +94,67 @@
   const links = [["./", "Home", "home"], ["research", "Research", "research"], ["projects", "Projects", "projects"], ["team", "People", "team"], ["publications", "Publications", "publications"]];
   const activeFor = { person: "team", project: "projects", "news-item": "home", program: "research" };
 
+  const mapsUrl = () => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([L.addressName, L.address].filter(Boolean).join(", "))}`;
+  const telHref = n => "tel:" + String(n || "").replace(/[^\d+]/g, "");
+  const ico = {
+    pin: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M8 14.5s4.5-4.2 4.5-8a4.5 4.5 0 0 0-9 0c0 3.8 4.5 8 4.5 8z"/><circle cx="8" cy="6.5" r="1.6"/></svg>`,
+    mail: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="1.8" y="3.5" width="12.4" height="9" rx="1.5"/><path d="M2.5 4.5L8 9l5.5-4.5"/></svg>`,
+    phone: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5.5 2.5l1.3 3-1.6 1.1a7.5 7.5 0 0 0 4.2 4.2l1.1-1.6 3 1.3-.4 2.3c-.1.5-.5.8-1 .8A11 11 0 0 1 2.4 3.9c0-.5.3-.9.8-1z"/></svg>`,
+    copy: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5"/><path d="M11 5V3.5A1 1 0 0 0 10 2.5H3.5a1 1 0 0 0-1 1V10a1 1 0 0 0 1 1H5"/></svg>`
+  };
+
   function chrome() {
+    const place = L.addressName || L.institution;
     document.body.insertAdjacentHTML("afterbegin", `
-      <header class="header"><div class="container header__in">
-        <a href="./" class="logo" aria-label="${esc(L.name)} home">${logoMark}
-          <span class="logo__text"><span class="logo__name">${esc(L.name)} Lab</span><span class="logo__sub">Respiratory Research</span></span></a>
-        <nav class="nav">${links.map(([h, t, p]) => `<a href="${h}" data-nav="${p}">${t}</a>`).join("")}</nav>
-        <a class="header__cta" href="#contact">Get in touch</a>
-        <button class="menu-btn" aria-label="Menu"><span></span><span></span></button>
-      </div></header>
+      <header class="header">
+        <div class="topbar"><div class="container topbar__in">
+          <a class="topbar__item" href="${mapsUrl()}" target="_blank" rel="noopener">${ico.pin}<span>${esc(place)} · ${esc(L.city)}</span></a>
+          <span class="topbar__right">
+            ${L.phone ? `<a class="topbar__item" href="${telHref(L.phone)}">${ico.phone}<span>${esc(L.phone)}</span></a>` : ""}
+            <a class="topbar__item" href="mailto:${esc(L.email)}">${ico.mail}<span>${esc(L.email)}</span></a>
+          </span>
+        </div></div>
+        <div class="container header__in">
+          <a href="./" class="logo" aria-label="${esc(L.name)} home">${logoMark}
+            <span class="logo__text"><span class="logo__name">${esc(L.name)} Lab</span><span class="logo__sub">Respiratory Research</span></span></a>
+          <nav class="nav">${links.map(([h, t, p]) => `<a href="${h}" data-nav="${p}">${t}</a>`).join("")}</nav>
+          <a class="header__cta" href="contact" data-nav="contact">Get in touch</a>
+          <button class="menu-btn" aria-label="Menu"><span></span><span></span></button>
+        </div>
+      </header>
       <div class="mobile-menu">
-        <nav>${links.map(([h, t], i) => `<a href="${h}">${t}<span>0${i + 1}</span></a>`).join("")}<a href="#contact">Contact<span>0${links.length + 1}</span></a></nav>
+        <nav>${links.map(([h, t], i) => `<a href="${h}">${t}<span>0${i + 1}</span></a>`).join("")}<a href="contact">Contact<span>0${links.length + 1}</span></a></nav>
         <div class="mono muted">${esc(L.email)}</div>
       </div>`);
 
     document.body.insertAdjacentHTML("beforeend", `
-      <footer class="site-footer" id="contact"><div class="container">
-        <div class="sf__top">
-          <a href="./" class="logo">${logoMark}<span class="logo__text"><span class="logo__name">${esc(L.name)} Lab</span><span class="logo__sub">${esc(L.institution)}</span></span></a>
-          <nav class="sf__nav">${links.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}</nav>
+      <footer class="site-footer" id="footer"><div class="container">
+        <div class="sf__grid">
+          <div class="sf__brand">
+            <a href="./" class="logo">${logoMark}<span class="logo__text"><span class="logo__name">${esc(L.name)} Lab</span><span class="logo__sub">${esc(L.fullName)}</span></span></a>
+            ${L.tagline ? `<p class="sf__tag">${esc(L.tagline)}</p>` : ""}
+          </div>
+          <div class="sf__col">
+            <span class="mono muted">Visit us</span>
+            <p><strong>${esc(place)}</strong><br>${esc(L.address || L.city)}</p>
+            <a class="sf__link" href="${mapsUrl()}" target="_blank" rel="noopener">Directions ${icon.diag}</a>
+          </div>
+          <div class="sf__col">
+            <span class="mono muted">Contact</span>
+            <p><a href="mailto:${esc(L.email)}">${esc(L.email)}</a>${L.phone ? `<br><a href="${telHref(L.phone)}">${esc(L.phone)}</a>` : ""}</p>
+            <a class="sf__link" href="contact">Get in touch ${icon.arrow}</a>
+          </div>
+          <div class="sf__col">
+            <span class="mono muted">Explore</span>
+            <nav class="sf__nav">${links.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}</nav>
+          </div>
         </div>
         <div class="sf__bottom">
-          <span><a href="mailto:${esc(L.email)}">${esc(L.email)}</a> · ${esc(L.city)}</span>
-          <span>© ${new Date().getFullYear()} ${esc(L.name)} Lab</span>
+          <span>© ${new Date().getFullYear()} ${esc(L.name)} Lab · ${esc(L.city)}</span>
+          <a href="#" data-top>Back to top ↑</a>
         </div>
       </div></footer>`);
+    backToTop();
 
     $(".menu-btn").addEventListener("click", () => document.body.classList.toggle("menu-open"));
     $$(".mobile-menu a").forEach(a => a.addEventListener("click", () => document.body.classList.remove("menu-open")));
@@ -126,6 +162,15 @@
     const onScroll = () => h.classList.toggle("is-scrolled", scrollY > 20);
     addEventListener("scroll", onScroll, { passive: true }); onScroll();
   }
+  /* "Back to top" in the footer */
+  function backToTop() {
+    document.addEventListener("click", e => {
+      if (!e.target.closest("[data-top]")) return;
+      e.preventDefault();
+      lenis ? lenis.scrollTo(0) : scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
   function updateActiveNav() {
     const p = activeFor[pageName()] || pageName();
     $$("[data-nav]").forEach(a => a.classList.toggle("is-active", a.dataset.nav === p));
@@ -384,41 +429,47 @@
   function slider() {
     const vp = $("[data-slider]"), track = $("[data-news]");
     if (!vp || !track) return;
-    const cards = $$(".ncard", track);
+    const originals = $$(".ncard", track);
+    const n = originals.length;
     const dots = $("[data-dots]");
-    const step = () => (cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : vp.clientWidth);
-    const index = () => Math.round(vp.scrollLeft / step());
-    const maxIndex = () => Math.max(0, Math.round((vp.scrollWidth - vp.clientWidth) / step()));
-    const to = i => vp.scrollTo({ left: Math.max(0, Math.min(i, maxIndex())) * step(), behavior: reduced ? "auto" : "smooth" });
-    const renderDots = () => {
-      const n = maxIndex() + 1;
-      dots.innerHTML = n > 1 ? Array.from({ length: n }, (_, i) => `<button aria-label="Go to news ${i + 1}"></button>`).join("") : "";
-      $$("button", dots).forEach((b, i) => b.addEventListener("click", () => { to(i); restart(); }));
-      sync();
-    };
-    const sync = () => {
-      const i = index(), m = maxIndex();
-      $$("button", dots).forEach((b, k) => b.classList.toggle("is-active", k === i));
-      $("[data-prev]").disabled = i <= 0;
-      $("[data-next]").disabled = i >= m;
-    };
     $("[data-prev]").innerHTML = `<span style="display:inline-flex;transform:scaleX(-1)">${icon.arrow}</span>`;
     $("[data-next]").innerHTML = icon.arrow;
-    $("[data-prev]").addEventListener("click", () => { to(index() - 1); restart(); });
-    $("[data-next]").addEventListener("click", () => { to(index() + 1); restart(); });
-    listen(vp, "scroll", () => requestAnimationFrame(sync), { passive: true });
-    listen(window, "resize", renderDots);
+    if (n < 2) { $$("[data-prev],[data-next]").forEach(b => (b.disabled = true)); return; }
 
-    // auto-advance, paused while hovered / focused
-    let timer = null, paused = false;
-    const tick = () => { if (!paused && !document.hidden) to(index() >= maxIndex() ? 0 : index() + 1); };
-    const restart = () => { clearInterval(timer); if (!reduced) timer = setInterval(tick, 6000); };
-    listen(vp, "pointerenter", () => (paused = true));
-    listen(vp, "pointerleave", () => (paused = false));
-    listen(vp, "focusin", () => (paused = true));
-    listen(vp, "focusout", () => (paused = false));
-    onCleanup(() => clearInterval(timer));
-    renderDots(); restart();
+    /* endless loop: a copy of every slide follows the real ones. Moving past the last
+       real slide keeps scrolling right into the copies; once it settles there it jumps
+       back (invisibly) to the matching real slide — so it never rewinds or stops. */
+    originals.forEach(c => {
+      const k = c.cloneNode(true);
+      k.setAttribute("aria-hidden", "true"); k.tabIndex = -1; k.classList.add("is-clone");
+      track.appendChild(k);
+    });
+    const cards = $$(".ncard", track);
+    const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
+    const index = () => Math.round(vp.scrollLeft / step());
+    const jump = i => { vp.style.scrollSnapType = "none"; vp.scrollLeft = i * step(); vp.offsetWidth; vp.style.scrollSnapType = ""; };
+    const to = i => vp.scrollTo({ left: i * step(), behavior: reduced ? "auto" : "smooth" });
+    const next = () => { if (index() >= n) jump(index() - n); to(index() + 1); };
+    const prev = () => { if (index() <= 0) jump(index() + n); to(index() - 1); };
+    // after any scroll settles inside the copies, hop back to the real slide
+    let settle = null;
+    const normalize = () => { const i = index(); if (i >= n) jump(i - n); sync(); };
+    const sync = () => $$("button", dots).forEach((b, k) => b.classList.toggle("is-active", k === index() % n));
+
+    dots.innerHTML = Array.from({ length: n }, (_, i) => `<button aria-label="Go to news ${i + 1}"></button>`).join("");
+    $$("button", dots).forEach((b, i) => b.addEventListener("click", () => { normalize(); to(i); restart(); }));
+    $("[data-prev]").addEventListener("click", () => { prev(); restart(); });
+    $("[data-next]").addEventListener("click", () => { next(); restart(); });
+    listen(vp, "scroll", () => { requestAnimationFrame(sync); clearTimeout(settle); settle = setTimeout(normalize, 160); }, { passive: true });
+    listen(window, "resize", normalize);
+
+    // auto-advance to the right, always (restarts after a manual move)
+    let timer = null;
+    const tick = () => { if (!document.hidden) next(); };
+    const restart = () => { clearInterval(timer); if (!reduced) timer = setInterval(tick, 5000); };
+    listen(vp, "pointerdown", restart);
+    onCleanup(() => { clearInterval(timer); clearTimeout(settle); });
+    sync(); restart();
   }
 
   /* ---------------- pages ---------------- */
@@ -615,16 +666,81 @@
     wireShare(n.title, n.summary || n.title, url);
   }
 
+  /* People page tiers, top to bottom: lab director → faculty & postdocs →
+     graduate students → staff → alumni. A member's "group" decides the tier. */
+  const tiers = [
+    { id: "director", title: "Lab Director", groups: ["Lab Director"] },
+    { id: "faculty", title: "Faculty & Researchers", groups: ["Faculty", "Postdocs"] },
+    { id: "students", title: "Graduate Students", groups: ["PhD Students", "MSc Students"] },
+    { id: "staff", title: "Lab Staff", groups: ["Staff"] },
+    { id: "alumni", title: "Alumni", groups: ["Alumni"] }
+  ];
+  const directorCard = m => `
+    <a class="director" href="${personUrl(m)}" data-reveal>
+      <div class="director__photo">${avatar(m)}</div>
+      <div class="director__body">
+        <span class="mono muted">${esc(m.role)}</span>
+        <h2 class="director__name">${esc(m.name)}</h2>
+        ${m.focus ? `<p class="director__focus">${esc(m.focus)}</p>` : ""}
+        ${m.bio ? `<p class="director__bio">${esc(m.bio)}</p>` : ""}
+        <span class="link-arrow">View profile ${icon.arrow}</span>
+      </div>
+    </a>`;
+
+  function renderContact() {
+    const place = L.addressName || L.institution;
+    $("[data-contact]").innerHTML = `
+      <div class="cpage__cards">
+        <div class="ccard ccard--mail" data-reveal>
+          <span class="ccard__ico">${ico.mail}</span>
+          <span class="mono muted">Email</span>
+          <a class="ccard__big" href="mailto:${esc(L.email)}">${esc(L.email)}</a>
+          <div class="ccard__actions">
+            <a class="btn" href="mailto:${esc(L.email)}">Write an email ${icon.arrow}</a>
+            <button class="contact__copy" type="button" data-copy="${esc(L.email)}">${ico.copy}<span>Copy</span></button>
+          </div>
+        </div>
+        ${L.phone ? `<div class="ccard" data-reveal style="--d:.06s">
+          <span class="ccard__ico">${ico.phone}</span>
+          <span class="mono muted">Phone</span>
+          <a class="ccard__big" href="${telHref(L.phone)}">${esc(L.phone)}</a>
+        </div>` : ""}
+        <div class="ccard" data-reveal style="--d:.12s">
+          <span class="ccard__ico">${ico.pin}</span>
+          <span class="mono muted">Address</span>
+          <p class="ccard__addr"><strong>${esc(place)}</strong><br>${esc(L.address || L.city)}</p>
+          <a class="link-arrow" href="${mapsUrl()}" target="_blank" rel="noopener">Directions ${icon.diag}</a>
+        </div>
+      </div>
+      <div class="cpage__map" data-reveal>
+        <iframe title="Map: ${esc(place)}" src="https://www.google.com/maps?q=${encodeURIComponent([place, L.address].filter(Boolean).join(", "))}&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>`;
+    const copy = $("#page .contact__copy");
+    copy.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(copy.dataset.copy); } catch (err) { return; }
+      copy.classList.add("is-done"); $("span", copy).textContent = "Copied";
+      setTimeout(() => { copy.classList.remove("is-done"); $("span", copy).textContent = "Copy"; }, 1800);
+    });
+  }
+
   function renderTeam() {
-    const groups = ["All", ...new Set(L.team.map(m => m.group))];
-    $("[data-filters]").innerHTML = groups.map((g, i) => `<button class="chip ${i ? "" : "is-active"}" data-g="${esc(g)}">${esc(g)}<span class="n">${g === "All" ? L.team.length : L.team.filter(m => m.group === g).length}</span></button>`).join("");
-    $("[data-team]").innerHTML = L.team.map(memberCard).join("");
-    $$("[data-filters] .chip").forEach(chip => chip.addEventListener("click", () => {
-      $$("[data-filters] .chip").forEach(c => c.classList.toggle("is-active", c === chip));
-      $$("[data-team] .member").forEach(m => m.classList.toggle("is-hidden", chip.dataset.g !== "All" && m.dataset.group !== chip.dataset.g));
-    }));
+    const known = tiers.flatMap(t => t.groups);
+    const html = tiers.map(t => {
+      // anything with an unknown group lands with faculty rather than disappearing
+      const people = L.team.filter(m => t.groups.includes(m.group) || (t.id === "faculty" && !known.includes(m.group)))
+        .sort((a, b) => t.groups.indexOf(a.group) - t.groups.indexOf(b.group));
+      if (!people.length) return "";
+      return `
+      <section class="tier tier--${t.id}" id="${t.id}">
+        <div class="tier__head" data-reveal><span class="mono">${esc(t.title)}</span><span class="mono muted">${String(people.length).padStart(2, "0")}</span></div>
+        ${t.id === "director"
+          ? people.map(directorCard).join("")
+          : `<div class="tier__row">${people.map(memberCard).join("")}</div>`}
+      </section>`;
+    }).join("");
+    $("[data-team]").innerHTML = html;
     $("[data-positions]").innerHTML = positionsBox();
-    $$("[data-team-count]").forEach(e => (e.textContent = L.team.length));
+    $$("[data-team-count]").forEach(e => (e.textContent = L.team.filter(m => m.group !== "Alumni").length));
   }
 
   function renderPublications() {
@@ -727,7 +843,7 @@
   }
 
   /* ---------------- page lifecycle ---------------- */
-  const renderers = { home: renderHome, research: renderResearch, projects: renderProjects, project: renderProject, program: renderProgram, "news-item": renderNewsItem, team: renderTeam, publications: renderPublications, person: renderPerson };
+  const renderers = { home: renderHome, research: renderResearch, projects: renderProjects, project: renderProject, program: renderProgram, "news-item": renderNewsItem, team: renderTeam, publications: renderPublications, person: renderPerson, contact: renderContact };
   function initPage() {
     (renderers[pageName()] || (() => {}))();
     updateActiveNav();

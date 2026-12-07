@@ -4,7 +4,7 @@
       "id": "prof-mert-arslan",
       "name": "Prof. Dr. Mert Arslan",
       "role": "Principal Investigator",
-      "group": "Faculty",
+      "group": "Lab Director",
       "focus": "Severe asthma, airway immunology",
       "bio": "Founded the lab in 2012 after a postdoc at Imperial College London. Pulmonologist and immunologist with 120+ publications.",
       "photo": "",
@@ -276,6 +276,60 @@
         "BSc Molecular Biology, Ege University (2017)"
       ],
       "email": "burak.aksoy@airway-lab.example",
+      "orcid": "#",
+      "scholar": "#"
+    },
+    {
+      "id": "dr-hakan-yurt",
+      "name": "Dr. Hakan Yurt",
+      "role": "PhD 2023 · now Postdoc, Imperial College London",
+      "group": "Alumni",
+      "focus": "Airway smooth muscle",
+      "bio": "Completed his PhD on airway remodelling in severe asthma.",
+      "photo": "",
+      "programs": [
+        "asthma"
+      ],
+      "education": [
+        "PhD, 2023"
+      ],
+      "email": "",
+      "orcid": "#",
+      "scholar": "#"
+    },
+    {
+      "id": "dr-gizem-oral",
+      "name": "Dr. Gizem Oral",
+      "role": "PhD 2021 · now Assistant Professor",
+      "group": "Alumni",
+      "focus": "Organoid models",
+      "bio": "Built the first airway organoid line in the lab.",
+      "photo": "",
+      "programs": [
+        "epithelium"
+      ],
+      "education": [
+        "PhD, 2021"
+      ],
+      "email": "",
+      "orcid": "#",
+      "scholar": "#"
+    },
+    {
+      "id": "ece-bal",
+      "name": "Ece Bal",
+      "role": "MSc 2024 · now Data Scientist",
+      "group": "Alumni",
+      "focus": "Air quality analytics",
+      "bio": "Linked sensor data with emergency admissions.",
+      "photo": "",
+      "programs": [
+        "pollution"
+      ],
+      "education": [
+        "MSc, 2024"
+      ],
+      "email": "",
       "orcid": "#",
       "scholar": "#"
     }
