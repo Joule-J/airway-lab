@@ -16,7 +16,45 @@
         "Regeneration"
       ],
       "color": "#1F3DFF",
-      "image": "https://images.unsplash.com/photo-1716833323041-eb8dd5c54aba?w=1600&q=80&auto=format&fit=crop"
+      "image": "https://images.unsplash.com/photo-1716833323041-eb8dd5c54aba?w=1600&q=80&auto=format&fit=crop",
+      "figureCaption": "Figure 1. Haematoxylin–eosin stained section of airway epithelium. Basal progenitor cells line the basement membrane beneath ciliated and secretory cells.",
+      "sections": [
+        {
+          "heading": "Background",
+          "paragraphs": [
+            "The airway epithelium is the first barrier between the lung and the outside world. Every breath exposes it to viruses, particles and oxidants, and it must constantly repair small injuries without losing its barrier function.",
+            "Basal cells act as the resident stem cells of the conducting airways. After injury they proliferate and differentiate into ciliated and secretory cells, but in chronic disease this process becomes disordered, leading to goblet-cell hyperplasia, squamous metaplasia and loss of mucociliary clearance [1]."
+          ]
+        },
+        {
+          "heading": "Aims",
+          "items": [
+            "Identify the signals that tell basal cells when to divide and when to stop.",
+            "Describe how repeated viral and smoke injury reshapes the basal-cell niche.",
+            "Test whether restoring niche signals can rescue regeneration in patient-derived cells."
+          ]
+        },
+        {
+          "heading": "Approach",
+          "paragraphs": [
+            "We grow primary cells from bronchial brushings at an air–liquid interface and as three-dimensional organoids, injure them in a controlled way, and follow regeneration over 28 days with live imaging and single-cell RNA sequencing. Findings are cross-checked against biopsy tissue from our clinical cohorts [2]."
+          ]
+        },
+        {
+          "heading": "Key findings",
+          "items": [
+            "A small population of Krt5⁺/Sox9⁺ basal cells drives most of the repair after viral injury [1].",
+            "Cigarette-smoke extract shifts basal cells towards a squamous, non-ciliated fate within two weeks [3].",
+            "Short-term Notch modulation restores the ciliated-to-secretory ratio in organoids from COPD donors."
+          ]
+        },
+        {
+          "heading": "Outlook",
+          "paragraphs": [
+            "We are now using these organoids as a pre-clinical platform: inhaled compounds are tested on cells from the same patients who later enter our trials, so that regeneration can become a measurable treatment goal."
+          ]
+        }
+      ]
     },
     {
       "id": "asthma",
@@ -34,7 +72,45 @@
         "Biologics"
       ],
       "color": "#0E9F8E",
-      "image": "https://images.pexels.com/photos/30425668/pexels-photo-30425668.jpeg?auto=compress&cs=tinysrgb&w=1600"
+      "image": "https://images.pexels.com/photos/30425668/pexels-photo-30425668.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "figureCaption": "Figure 1. A metered-dose inhaler in use. Up to one in ten people with asthma still have frequent attacks despite high-dose inhaled therapy.",
+      "sections": [
+        {
+          "heading": "Background",
+          "paragraphs": [
+            "Severe asthma is not a single disease. Patients with similar symptoms can have very different underlying inflammation, which explains why some respond dramatically to biologic therapy while others do not respond at all.",
+            "Current clinical markers — blood eosinophils, exhaled nitric oxide and IgE — capture only part of this variation [1]."
+          ]
+        },
+        {
+          "heading": "Aims",
+          "items": [
+            "Define molecular endotypes of severe asthma from blood, sputum and airway samples.",
+            "Find simple bedside markers that predict response to biologic therapy.",
+            "Follow how endotypes change over time and during exacerbations."
+          ]
+        },
+        {
+          "heading": "Approach",
+          "paragraphs": [
+            "Our prospective cohort now includes 1,200 adults from three hospitals. Each participant is sampled at baseline and every six months, with nasal brushings, induced sputum, blood transcriptomics and home spirometry. Unsupervised clustering is combined with clinical outcomes to build and validate endotypes [2]."
+          ]
+        },
+        {
+          "heading": "Key findings",
+          "items": [
+            "Four reproducible endotypes emerge, including a neutrophilic, IL-17-high group that responds poorly to anti-IL-5 therapy [1].",
+            "Nasal epithelial gene signatures mirror bronchial signatures closely enough to replace bronchoscopy in most patients [2].",
+            "Night-time breathing patterns predict exacerbations about one week before symptoms appear."
+          ]
+        },
+        {
+          "heading": "Outlook",
+          "paragraphs": [
+            "The next step is a pragmatic trial in which biologic therapy is chosen by endotype rather than by standard criteria, to test whether precision prescribing reduces attacks and steroid use."
+          ]
+        }
+      ]
     },
     {
       "id": "copd",
@@ -52,7 +128,45 @@
         "Early detection"
       ],
       "color": "#E07A1F",
-      "image": "https://images.unsplash.com/photo-1616012480717-fd9867059ca0?w=1600&q=80&auto=format&fit=crop"
+      "image": "https://images.unsplash.com/photo-1616012480717-fd9867059ca0?w=1600&q=80&auto=format&fit=crop",
+      "figureCaption": "Figure 1. Chest radiograph of a patient with chronic obstructive pulmonary disease. Damage to the small airways usually starts long before it is visible on X-ray.",
+      "sections": [
+        {
+          "heading": "Background",
+          "paragraphs": [
+            "COPD is the third leading cause of death worldwide. By the time it is diagnosed with spirometry, a large part of the small airways — those under 2 mm in diameter — has already been lost.",
+            "Quantitative CT and new physiological tests can detect this 'silent' disease earlier, but they are rarely used outside research centres [1, 2]."
+          ]
+        },
+        {
+          "heading": "Aims",
+          "items": [
+            "Detect small-airway disease years before spirometry becomes abnormal.",
+            "Understand which early changes progress to established COPD.",
+            "Develop low-cost tests that can be used in primary care."
+          ]
+        },
+        {
+          "heading": "Approach",
+          "paragraphs": [
+            "We combine inspiratory–expiratory CT with parametric response mapping, oscillometry and single-cell profiling of lung tissue from surgical resections. A community cohort of 600 smokers with normal spirometry is followed for five years [3]."
+          ]
+        },
+        {
+          "heading": "Key findings",
+          "items": [
+            "Functional small-airway disease on CT predicts lung-function decline independently of smoking history [1].",
+            "Loss of terminal bronchioles is accompanied by a distinct inflammatory cell state [2, 4].",
+            "Oscillometry identifies two-thirds of CT-defined cases at a fraction of the cost [3]."
+          ]
+        },
+        {
+          "heading": "Outlook",
+          "paragraphs": [
+            "We are working with family physicians to pilot an oscillometry-based screening pathway, so that people at risk can be offered smoking-cessation support and treatment much earlier."
+          ]
+        }
+      ]
     },
     {
       "id": "cf",
@@ -70,7 +184,45 @@
         "Precision medicine"
       ],
       "color": "#D6336C",
-      "image": "https://images.unsplash.com/photo-1614935151651-0bea6508db6b?w=1600&q=80&auto=format&fit=crop"
+      "image": "https://images.unsplash.com/photo-1614935151651-0bea6508db6b?w=1600&q=80&auto=format&fit=crop",
+      "figureCaption": "Figure 1. Sample preparation in the mucus biophysics laboratory. Small changes in mucus viscosity have large effects on clearance.",
+      "sections": [
+        {
+          "heading": "Background",
+          "paragraphs": [
+            "In cystic fibrosis, defective CFTR function dehydrates the airway surface and makes mucus thick and sticky. Mucus plugs trap bacteria and drive a cycle of infection and inflammation.",
+            "CFTR modulators have transformed care for many patients, yet mucus abnormalities and chronic infection often persist [1]."
+          ]
+        },
+        {
+          "heading": "Aims",
+          "items": [
+            "Measure how mucus properties change under modulator therapy.",
+            "Link mucus biophysics to ciliary beating and clearance.",
+            "Find treatment targets for patients who do not benefit from modulators."
+          ]
+        },
+        {
+          "heading": "Approach",
+          "paragraphs": [
+            "We measure viscoelasticity of patient sputum with particle-tracking microrheology, quantify ciliary beat frequency with high-speed video and a deep-learning tool developed in the lab, and correlate both with clinical outcomes [2]."
+          ]
+        },
+        {
+          "heading": "Key findings",
+          "items": [
+            "Mucus elasticity falls by about 40% within three months of starting modulator therapy [1].",
+            "Clearance depends more on mucus elasticity than on ciliary beat frequency [3].",
+            "A subgroup with persistent mucus plugging shows high levels of neutrophil extracellular DNA."
+          ]
+        },
+        {
+          "heading": "Outlook",
+          "paragraphs": [
+            "We are testing combinations of modulators with mucolytic agents in patient-derived cultures, aiming to clear the remaining mucus burden for those who still struggle."
+          ]
+        }
+      ]
     },
     {
       "id": "pollution",
@@ -88,7 +240,45 @@
         "Epidemiology"
       ],
       "color": "#7048E8",
-      "image": "https://images.unsplash.com/photo-1532300481631-0bc14f3b7699?w=1600&q=80&auto=format&fit=crop"
+      "image": "https://images.unsplash.com/photo-1532300481631-0bc14f3b7699?w=1600&q=80&auto=format&fit=crop",
+      "figureCaption": "Figure 1. Urban skyline under heavy smog. Fine particulate matter (PM2.5) penetrates deep into the small airways.",
+      "sections": [
+        {
+          "heading": "Background",
+          "paragraphs": [
+            "Air pollution causes an estimated seven million early deaths each year. Fine particles (PM2.5) and nitrogen dioxide reach the smallest airways, where they trigger inflammation and impair defence against infection.",
+            "How exposure translates into disease at the level of the individual cell is still poorly understood [1]."
+          ]
+        },
+        {
+          "heading": "Aims",
+          "items": [
+            "Map personal exposure across the city at street level.",
+            "Measure how real-world particles affect airway cells.",
+            "Identify people who are most vulnerable to polluted air."
+          ]
+        },
+        {
+          "heading": "Approach",
+          "paragraphs": [
+            "A network of 120 low-cost sensors provides street-level PM2.5 and NO₂ data, linked to hospital admissions and to wearable sensors carried by cohort participants. In parallel, particles collected from the same streets are applied to airway cultures [2]."
+          ]
+        },
+        {
+          "heading": "Key findings",
+          "items": [
+            "Asthma admissions rise within 48 hours of local PM2.5 peaks, even below WHO limits [2].",
+            "Traffic-derived particles impair ciliary beating more than background particles [1].",
+            "Children living near major roads show measurable changes in nasal epithelial gene expression."
+          ]
+        },
+        {
+          "heading": "Outlook",
+          "paragraphs": [
+            "Results are shared with the municipality to guide low-emission zones, school-street closures and public alerts on high-pollution days."
+          ]
+        }
+      ]
     },
     {
       "id": "cfd",
@@ -106,7 +296,45 @@
         "Modelling"
       ],
       "color": "#2F9E44",
-      "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1600&q=80&auto=format&fit=crop"
+      "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1600&q=80&auto=format&fit=crop",
+      "figureCaption": "Figure 1. Visualisation of simulated airflow data. Patient-specific models show where inhaled drug particles deposit in the airway tree.",
+      "sections": [
+        {
+          "heading": "Background",
+          "paragraphs": [
+            "Most inhaled medicine never reaches the airways that need it: a large fraction deposits in the mouth and throat. Airway shape, breathing pattern and particle size all influence where particles land.",
+            "Computational fluid dynamics (CFD) lets us simulate this process in an individual patient's anatomy [1]."
+          ]
+        },
+        {
+          "heading": "Aims",
+          "items": [
+            "Build patient-specific airway models from routine CT scans.",
+            "Predict regional drug deposition for different inhalers and breathing patterns.",
+            "Validate predictions with 3D-printed airway replicas."
+          ]
+        },
+        {
+          "heading": "Approach",
+          "paragraphs": [
+            "Airway geometry is segmented from CT down to the 7th generation and meshed for large-eddy simulations of inhalation. Particle tracking predicts deposition, which is validated in 3D-printed replicas connected to a breathing simulator [1]."
+          ]
+        },
+        {
+          "heading": "Key findings",
+          "items": [
+            "Slow, deep inhalation doubles deposition in the small airways for most dry-powder inhalers [1].",
+            "Children's narrower upper airways capture up to 60% of particles before they reach the lungs.",
+            "Simple coaching based on simulations improves technique within one clinic visit."
+          ]
+        },
+        {
+          "heading": "Outlook",
+          "paragraphs": [
+            "We are developing an open, web-based tool that lets clinicians upload a CT scan and receive a personalised inhaler recommendation."
+          ]
+        }
+      ]
     }
   ]
 }

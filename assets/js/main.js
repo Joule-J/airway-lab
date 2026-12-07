@@ -319,7 +319,7 @@
   const researchCard = (r, i) => `
     <a class="rcard" href="${programUrl(r)}" style="--c:${esc(r.color)};--d:${(i % 3) * 0.08}s" data-reveal>
       <div class="rcard__top"><span class="mono rcard__num">${esc(r.number)} / ${String(L.research.length).padStart(2, "0")}</span><span class="rcard__dot"></span></div>
-      <div class="rcard__art">${art[r.id] || ""}</div>
+      ${r.image ? `<div class="rcard__photo"><img src="${esc(r.image)}" alt="${esc(r.title)}" loading="lazy"></div>` : `<div class="rcard__art">${art[r.id] || ""}</div>`}
       <div><h3 class="d-4">${esc(r.title)}</h3><p>${esc(r.short)}</p></div>
       <span class="rcard__go">${icon.diag}</span>
     </a>`;
@@ -490,6 +490,11 @@
       </a>`).join("");
   }
 
+  // "[1]" or "[1, 3]" in program text → superscript links to the reference list (only numbers that exist)
+  const cite = (t, n) => esc(t).replace(/\[(\d+(?:\s*,\s*\d+)*)\]/g, (m, list) => {
+    const nums = list.split(/\s*,\s*/).map(Number).filter(k => k >= 1 && k <= n);
+    return nums.length ? `<sup class="cite">${nums.map(k => `<a href="#ref-${k}">${k}</a>`).join(",")}</sup>` : "";
+  });
   function renderProgram() {
     const id = new URLSearchParams(location.search).get("id");
     const idx = L.research.findIndex(x => x.id === id);
@@ -515,13 +520,13 @@
       <article class="article program" style="--c:${esc(r.color)}">
         <header class="article__head container">
           <div class="crumbs mono"><a href="./">Home</a><span>/</span><a href="research">Research</a><span>/</span><span>${esc(r.number)}</span></div>
-          <div class="article__meta mono"><span>Program ${esc(r.number)}</span><span class="pcard__tag"><i style="background:${esc(r.color)}"></i> ${esc(r.status)}</span>${r.years ? `<span>${esc(r.years)}</span>` : ""}</div>
           <h1 class="d-1 split">${esc(r.title)}</h1>
           ${r.short ? `<p class="lead article__sum" data-reveal>${esc(r.short)}</p>` : ""}
         </header>
         <div class="article__cover container" data-reveal>${r.image
           ? `<img src="${esc(r.image)}" alt="${esc(r.title)}">`
           : `<div class="cover program__art" style="--c:${esc(r.color)}">${art[r.id] || `<img class="cover__art" src="assets/img/deco/${motifFor[r.id] || "flask"}.svg" alt="">`}</div>`}</div>
+        ${r.figureCaption ? `<p class="figcap container" data-reveal>${esc(r.figureCaption)}</p>` : ""}
         <div class="article__layout container">
           <aside class="article__side">
             <div class="kv">
@@ -534,7 +539,16 @@
             ${r.tags.length ? `<div class="tags">${r.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : ""}
             ${shareBox(r.title, r.short || r.description, url)}
           </aside>
-          <div class="article__body">${body.map((t, i) => `<p data-reveal style="--d:${i * 0.05}s">${esc(t)}</p>`).join("")}</div>
+          <div class="article__body paper">
+            <div class="paper__abstract" data-reveal><span class="mono">Summary</span>${body.map(t => `<p>${cite(t, pubs.length)}</p>`).join("")}</div>
+            ${(r.sections || []).map(sec => `<section class="paper__sec" data-reveal>
+              <h2>${esc(sec.heading)}</h2>
+              ${(sec.paragraphs || []).map(t => `<p>${cite(t, pubs.length)}</p>`).join("")}
+              ${(sec.items || []).length ? `<ul>${sec.items.map(t => `<li>${cite(t, pubs.length)}</li>`).join("")}</ul>` : ""}
+            </section>`).join("")}
+            ${pubs.length ? `<section class="paper__sec paper__refs" data-reveal><h2>References</h2><ol>${pubs.map((p, i) => `
+              <li id="ref-${i + 1}">${esc(String(p.authors).replace(/\.$/, ""))}. ${esc(String(p.title).replace(/\.$/, ""))}. <em>${esc(p.journal)}</em> (${esc(p.year)}).${p.doi && p.doi !== "#" ? ` <a href="${esc(p.doi)}" target="_blank" rel="noopener">doi</a>` : ""}</li>`).join("")}</ol></section>` : ""}
+          </div>
         </div>
       </article>
 

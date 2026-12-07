@@ -728,3 +728,65 @@ body { font-size: 16px; line-height: 1.6; }
 .ritem__head { padding: 20px 0; }
 .ritem__title { font-size: clamp(19px, 1.7vw, 25px); }
 
+
+/* ---------- People: hover info slides up as a dark gradient over the lower half ---------- */
+.member__bio {
+  inset: auto 0 0 0; min-height: 55%; padding: 18px 16px 16px; border-radius: 0;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  background: linear-gradient(0deg, rgba(8,8,10,.9) 0%, rgba(8,8,10,.7) 55%, rgba(8,8,10,0) 100%);
+  backdrop-filter: none; -webkit-backdrop-filter: none; color: #fff; font-size: 13.5px; line-height: 1.45;
+  transform: translateY(100%); opacity: 0; transition: transform .6s var(--ease), opacity .4s;
+}
+.member:hover .member__bio, .member.is-open .member__bio { transform: none; opacity: 1; }
+.member__bio .mono { margin-top: 8px; color: rgba(255,255,255,.72); }
+@media (max-width: 560px) { .member__bio { inset: auto 0 0 0; padding: 12px 10px 10px; font-size: 12px; } }
+
+/* ---------- Programs cards: photo instead of line art ---------- */
+.rcard__photo { flex: 1; min-height: 160px; margin: 18px 0 20px; border-radius: 10px; overflow: hidden; background: var(--bg-soft); position: relative; }
+.rcard__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
+.rcard:hover .rcard__photo img { transform: scale(1.05); }
+
+/* ---------- mini lab logo instead of plain dots ---------- */
+.label::before, .rcard__dot, .ritem__status i {
+  border-radius: 0; background: var(--c, var(--ink));
+  -webkit-mask: url("../img/logo/mark.svg") center / contain no-repeat; mask: url("../img/logo/mark.svg") center / contain no-repeat;
+}
+.label::before { width: 13px; height: 13px; background: var(--ink); }
+.rcard__dot { width: 16px; height: 16px; }
+.ritem__status i { width: 12px; height: 12px; }
+
+/* person page: the portrait is shown in full colour */
+.person__photo img { filter: none; }
+
+/* ---------- Programs cards: free-standing cards, no grid lines ---------- */
+.rgrid { border: 0; gap: clamp(28px, 3vw, 40px) clamp(18px, 2vw, 28px); }
+.rcard { border: 0; padding: 0; min-height: 0; gap: 12px; overflow: visible; }
+.rcard::before { display: none; }
+.rcard__photo { order: -1; flex: none; aspect-ratio: 4 / 3; min-height: 0; margin: 0 0 6px; border-radius: var(--radius); }
+.rcard__art { order: -1; flex: none; aspect-ratio: 4 / 3; min-height: 0; border-radius: var(--radius); background: var(--bg-soft); margin-bottom: 6px; }
+.rcard__go { right: 0; bottom: 0; }
+
+/* ---------- program page: simple header aligned with the picture, paper-style body ---------- */
+.program .article__head { max-width: var(--max); gap: 14px; padding-top: calc(var(--header-h) + clamp(28px, 3.5vw, 52px)); }
+.program .article__cover { margin-top: clamp(22px, 3vw, 36px); }
+.figcap { margin-top: 12px; font-size: 13.5px; line-height: 1.5; color: var(--muted); max-width: var(--max); }
+.program .article__layout { justify-content: start; grid-template-columns: 220px minmax(0, 720px); }
+
+.paper p { margin: 0 0 1.1em; }
+.paper .paper__abstract p:first-child::first-line, .paper p:first-child::first-line { color: inherit; font-weight: inherit; }
+.paper__abstract { background: var(--bg-soft); border-radius: var(--radius); padding: 22px 26px 8px; margin-bottom: 36px; }
+.paper__abstract .mono { display: block; margin-bottom: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-size: 11.5px; }
+.paper__abstract p { color: var(--ink); }
+.paper__sec { margin-bottom: 30px; }
+.paper__sec h2 { margin: 0 0 12px; font-family: var(--f-display); font-weight: 700; font-size: clamp(20px, 1.7vw, 24px); letter-spacing: -0.01em; line-height: 1.25; }
+.paper__sec ul { margin: 0 0 1.1em; padding-left: 1.2em; display: grid; gap: 8px; }
+.paper__sec li { font-size: clamp(15.5px, 1.15vw, 17px); line-height: 1.65; color: var(--ink-2); padding-left: 4px; }
+.paper__sec li::marker { color: var(--c, var(--ink)); }
+.cite { font-size: .68em; line-height: 0; margin-left: 1px; }
+.cite a { color: var(--c, var(--ink)); font-weight: 600; }
+.cite a:hover { text-decoration: underline; }
+.paper__refs { border-top: 1px solid var(--line); padding-top: 22px; margin-top: 40px; }
+.paper__refs h2 { font-size: 18px; }
+.paper__refs ol { margin: 0; padding-left: 1.4em; display: grid; gap: 10px; }
+.paper__refs li { font-size: 14px; line-height: 1.55; color: var(--ink-2); scroll-margin-top: calc(var(--header-h) + 24px); }
+.paper__refs li:target { background: var(--bg-soft); border-radius: 6px; }

@@ -121,6 +121,17 @@ collections:
               - { name: description, label: Açıklama (program sayfasının ilk paragrafı), widget: text }
               - { name: body, label: Ek paragraflar (program sayfası), label_singular: Paragraf, widget: list, required: false, field: { name: paragraph, label: Paragraf, widget: text } }
               - { name: image, label: Kapak görseli (boşsa çizim gösterilir), widget: image, required: false }
+              - { name: figureCaption, label: Görsel altyazısı (ör. Figure 1. …), widget: string, required: false }
+              - name: sections
+                label: Makale bölümleri (Background, Aims, Approach…)
+                label_singular: Bölüm
+                widget: list
+                required: false
+                summary: "{{fields.heading}}"
+                fields:
+                  - { name: heading, label: Başlık, widget: string }
+                  - { name: paragraphs, label: Paragraflar ([1] gibi atıflar kaynakçaya bağlanır), label_singular: Paragraf, widget: list, required: false, field: { name: paragraph, label: Paragraf, widget: text } }
+                  - { name: items, label: Maddeler, label_singular: Madde, widget: list, required: false, field: { name: item, label: Madde, widget: text } }
               - name: lead
                 label: Program lideri
                 widget: relation
