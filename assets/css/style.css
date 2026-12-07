@@ -612,3 +612,17 @@ body { background: #fff; }
 .program__art svg .acc { stroke: var(--c); }
 .program .article__side .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .program .pcard__tag i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+/* phones, foldables, tablets: lungs get their own band at the top, the copy flows below
+   (side-by-side only works once there is room for both) */
+@media (max-width: 1000px) {
+  .hero--split { min-height: 0; display: block; padding-top: var(--header-h); }
+  .hero--split canvas { position: relative; inset: auto; display: block; width: 100%; height: min(112vw, 56vh, 480px); min-height: 280px; }
+  .hero--split::after { display: none; }
+  .hero--split .hero__main { padding: 8px 0 56px; }
+  .hero--split .hero__copy { gap: 18px; }
+}
+.logo__name, .logo__sub { white-space: nowrap; }
+.sec-head .link-arrow { justify-self: start; }
+@media (min-width: 901px) { .sec-head .link-arrow { justify-self: end; } }
+/* side-by-side hero: keep the copy column narrow enough to clear the lungs */
+@media (min-width: 1001px) { .hero--split .hero__copy { max-width: min(640px, 40vw); } }

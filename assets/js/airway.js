@@ -1,8 +1,14 @@
 /* =========================================================================
    Hero canvas — lungs as a breathing 3D point cloud.
-   - Lung volume (right: 3 lobes, left: 2 lobes + cardiac notch) sampled as points
-   - Trachea + bronchial tree sampled as tubular point shells, alveolar point clusters
-   - Slow 3D sway; the mouse turns the cloud and pushes nearby points away
+   Anterior view (as in an anatomy atlas): the patient's RIGHT lung is on the
+   viewer's LEFT (side = -1), the LEFT lung on the viewer's right (side = +1).
+   - Right lung: wider and shorter (liver below), 3 lobes (oblique + horizontal fissure)
+   - Left lung: narrower and longer, 2 lobes, cardiac notch + lingula; heart space between
+   - Right main bronchus short, wide, steep; left main bronchus longer, narrower, flatter
+   - Lobar bronchi (R: upper, middle, lower · L: upper, lingular, lower), then branching
+   - Breathing: on inhalation the diaphragm descends and the lungs widen while air
+     travels down to the alveoli; on exhalation it travels back up and out
+   - The cursor gently pushes nearby points away
    ========================================================================= */
 window.Airway = { mount(canvas) {
   if (!canvas) return () => {};
@@ -38,17 +44,23 @@ window.Airway = { mount(canvas) {
     const P = (x, y) => [CX + side * x * U, TY + y * U];
     const p = new Path2D();
     const cv = (a, b, c, d, e, f) => p.bezierCurveTo(...P(a, b), ...P(c, d), ...P(e, f));
-    p.moveTo(...P(0.10, 0.12));
-    cv(0.15, 0.01, 0.27, 0.03, 0.32, 0.16);
-    cv(0.42, 0.36, 0.50, 0.62, 0.48, 0.86);
-    cv(0.47, 0.95, 0.40, 0.985, 0.32, 0.945);
     if (side < 0) {
-      cv(0.24, 0.885, 0.14, 0.865, 0.07, 0.90);
-      cv(0.05, 0.70, 0.06, 0.40, 0.10, 0.12);
+      // right lung: broad, shorter, dome-shaped diaphragm surface
+      p.moveTo(...P(0.115, 0.10));
+      cv(0.12, 0.03, 0.19, -0.005, 0.245, 0.02);          // apex
+      cv(0.36, 0.09, 0.45, 0.36, 0.475, 0.62);             // lateral (costal) surface
+      cv(0.49, 0.74, 0.49, 0.82, 0.475, 0.865);            // costophrenic angle
+      cv(0.40, 0.79, 0.25, 0.73, 0.115, 0.795);            // diaphragmatic dome
+      cv(0.085, 0.62, 0.085, 0.36, 0.115, 0.10);           // mediastinal border
     } else {
-      cv(0.27, 0.91, 0.21, 0.89, 0.165, 0.90);
-      cv(0.13, 0.82, 0.24, 0.74, 0.15, 0.62);
-      cv(0.10, 0.55, 0.065, 0.42, 0.10, 0.12);
+      // left lung: narrower, longer, cardiac notch and lingula
+      p.moveTo(...P(0.12, 0.11));
+      cv(0.125, 0.04, 0.185, 0.005, 0.235, 0.03);         // apex
+      cv(0.335, 0.11, 0.41, 0.40, 0.435, 0.66);           // lateral surface
+      cv(0.45, 0.79, 0.45, 0.88, 0.43, 0.925);            // costophrenic angle
+      cv(0.36, 0.885, 0.27, 0.865, 0.195, 0.905);         // diaphragmatic surface → lingula tip
+      cv(0.155, 0.83, 0.245, 0.75, 0.205, 0.625);         // cardiac notch
+      cv(0.13, 0.57, 0.10, 0.38, 0.12, 0.11);             // mediastinal border
     }
     p.closePath();
     return p;
@@ -57,8 +69,8 @@ window.Airway = { mount(canvas) {
   // half-thickness of the lung volume at (x, y): ellipsoid-ish profile per lung
   function depthAt(x, y) {
     const side = x < CX ? -1 : 1;
-    const lx = CX + side * U * 0.27, ly = TY + U * 0.53;
-    const dx = (x - lx) / (U * 0.24), dy = (y - ly) / (U * 0.47);
+    const lx = CX + side * U * (side < 0 ? 0.29 : 0.275), ly = TY + U * (side < 0 ? 0.43 : 0.47);
+    const dx = (x - lx) / (U * (side < 0 ? 0.23 : 0.2)), dy = (y - ly) / (U * (side < 0 ? 0.44 : 0.48));
     return T * Math.sqrt(Math.max(0.04, 1 - dx * dx - dy * dy));
   }
 
@@ -66,15 +78,17 @@ window.Airway = { mount(canvas) {
     const rand = rng(5);
     const mobile = W < 760;
     const centered = canvas.dataset.layout === "center";
+    // CSS decides the layout: absolute canvas = side-by-side hero, otherwise its own band
+    const stacked = getComputedStyle(canvas).position !== "absolute";
     if (centered) {
       U = Math.min(W * (mobile ? 0.95 : 0.62), H * 0.94);
       CX = W * 0.5;
       TY = (H - U * 0.98) * 0.5;
     } else {
       // büyük akciğer, sağda, arka planda (yazı solda üstünde durur)
-      U = mobile ? Math.min(W * 1.05, H * 0.6) : Math.min(W * 0.6, H * 0.88);
-      CX = mobile ? W * 0.5 : W * 0.7;
-      TY = mobile ? H * 0.06 : (H - U) * 0.5 + U * 0.1;
+      U = stacked ? Math.min(W * 0.9, H * 0.8) : Math.min(W * 0.6, H * 0.84);
+      CX = stacked ? W * 0.5 : W * 0.7;
+      TY = stacked ? U * 0.15 : (H - U) * 0.5 + U * 0.15;
     }
     MIDY = TY + U * 0.5;
     T = U * 0.2;
@@ -107,13 +121,13 @@ window.Airway = { mount(canvas) {
         const x = CX + side * fx * U + (rand() - 0.5) * 2, y = TY + fy * U + (rand() - 0.5) * 2;
         if (!inLung(x, y)) continue;
         const h = depthAt(x, y);
-        add(x, y, (rand() < 0.5 ? -h : h) * 0.96, 1.3, 0.85, 0.45 + t * 0.3);
+        add(x, y, h * 0.3, 1.3, 0.8, 0.45 + t * 0.3);   // shallow, so it stays inside the outline as the lungs turn
       }
     };
     const fn = mobile ? 90 : 150;
-    fissure(-1, [0.42, 0.27], [0.33, 0.55], [0.21, 0.88], fn);
-    fissure(-1, [0.355, 0.53], [0.42, 0.50], [0.475, 0.52], fn * 0.4);
-    fissure(1, [0.40, 0.25], [0.32, 0.55], [0.24, 0.90], fn);
+    fissure(-1, [0.47, 0.40], [0.34, 0.58], [0.20, 0.76], fn);            // right oblique
+    fissure(-1, [0.095, 0.47], [0.26, 0.49], [0.43, 0.505], fn * 0.55);   // right horizontal → middle lobe
+    fissure(1, [0.43, 0.30], [0.33, 0.58], [0.24, 0.89], fn);             // left oblique
     // pleural outline: denser points along the lung edges
     lungs.forEach(path => {
       for (let i = 0; i < (mobile ? 700 : 1200); i++) {
@@ -129,13 +143,14 @@ window.Airway = { mount(canvas) {
     /* ---- airway tree ---- */
     leaves = [];
     const segs = [];
-    const tw = U * 0.06;
-    carina = { x: CX, y: TY + U * 0.30 };
-    const trachea = { x1: CX, y1: TY - U * 0.07, z1: 0, x2: carina.x, y2: carina.y, z2: 0, w: tw, depth: 0, parent: null };
-    const hil = [{ x: CX - U * 0.14, y: TY + U * 0.42 }, { x: CX + U * 0.17, y: TY + U * 0.40 }];
-    const mains = hil.map((h, i) => ({ x1: carina.x, y1: carina.y, z1: 0, x2: h.x, y2: h.y, z2: (i ? 1 : -1) * T * 0.08, w: tw * 0.78, depth: 1, parent: trachea }));
-    segs.push(trachea, ...mains);
-
+    const tw = U * 0.055;
+    carina = { x: CX, y: TY + U * 0.27 };
+    const trachea = { x1: CX, y1: TY - U * 0.13, z1: 0, x2: carina.x, y2: carina.y, z2: 0, w: tw, depth: 0, parent: null };
+    // right main bronchus: short, wide, steep (~25–35°) · left: longer, narrower, flatter (~45–55°)
+    const rMain = { x1: CX, y1: carina.y, z1: 0, x2: CX - U * 0.075, y2: TY + U * 0.37, z2: -T * 0.05, w: tw * 0.82, depth: 1, parent: trachea };
+    const lMain = { x1: CX, y1: carina.y, z1: 0, x2: CX + U * 0.145, y2: TY + U * 0.385, z2: T * 0.05, w: tw * 0.66, depth: 1, parent: trachea };
+    const mains = [rMain, lMain];
+    segs.push(trachea, rMain, lMain);
     const maxDepth = mobile ? 7 : 9;          // each level ~doubles the branch count
     function grow(parent, ax, ay, len, w, depth, hub) {
       if (depth > maxDepth || len < 3) { leaves.push(parent); return; }
@@ -163,17 +178,31 @@ window.Airway = { mount(canvas) {
       }
       if (!kids) leaves.push(parent);
     }
-    mains.forEach((s, i) => {
-      const dx = s.x2 - s.x1, l = Math.hypot(dx, s.y2 - s.y1);
-      grow(s, (i ? 1 : -1) * 0.35, -0.94, U * 0.07, s.w * 0.75, 2, { x: s.x2, y: s.y2 + U * 0.1 });
-      grow(s, dx / l * 0.4, 0.92, U * 0.12, s.w * 0.95, 2, { x: s.x2, y: s.y2 - U * 0.05 });
-    });
+    // lobar bronchi: [parent, direction (screen x, y), length, width, z drift]
+    const lobar = (parent, dx, dy, len, w, dz) => {
+      const l = Math.hypot(dx, dy); dx /= l; dy /= l;
+      const s = { x1: parent.x2, y1: parent.y2, z1: parent.z2, x2: parent.x2 + dx * len, y2: parent.y2 + dy * len, z2: parent.z2 + dz, w, depth: 2, parent };
+      segs.push(s);
+      return { s, dx, dy };
+    };
+    const go = ({ s, dx, dy }, len, spread) => grow(s, dx, dy, len, s.w, 3, { x: s.x1 - dx * U * spread, y: s.y1 - dy * U * spread });
+    // right lung: upper lobe bronchus leaves almost at once; intermediate bronchus → middle + lower
+    const rUpper = lobar(rMain, -0.75, -0.66, U * 0.05, rMain.w * 0.62, -T * 0.05);
+    const rInter = lobar(rMain, -0.12, 1, U * 0.07, rMain.w * 0.78, 0);
+    const rMiddle = lobar(rInter.s, -0.82, 0.57, U * 0.05, rMain.w * 0.5, T * 0.12);
+    const rLower = lobar(rInter.s, -0.18, 1, U * 0.07, rMain.w * 0.66, -T * 0.06);
+    go(rUpper, U * 0.075, 0.12); go(rMiddle, U * 0.07, 0.1); go(rLower, U * 0.1, 0.12);
+    // left lung: upper division, lingula, lower lobe
+    const lUpper = lobar(lMain, 0.55, -0.83, U * 0.055, lMain.w * 0.68, -T * 0.04);
+    const lLing = lobar(lMain, 0.62, 0.78, U * 0.06, lMain.w * 0.5, T * 0.14);
+    const lLower = lobar(lMain, 0.2, 1, U * 0.08, lMain.w * 0.72, -T * 0.06);
+    go(lUpper, U * 0.075, 0.12); go(lLing, U * 0.06, 0.1); go(lLower, U * 0.1, 0.12);
 
     // sample every segment as a tubular shell of points
     segs.forEach(s => {
       const dx = s.x2 - s.x1, dy = s.y2 - s.y1, len = Math.hypot(dx, dy) || 1;
       const nx = -dy / len, ny = dx / len;
-      const ring = s.depth <= 1;                       // trachea / main bronchi: cartilage rings
+      const ring = s.depth <= 1;                       // trachea / main bronchi: C-shaped cartilage rings
       const step = ring ? Math.max(2.2, s.w * 0.28) : Math.max(1.8, 2.6 - s.w * 0.1);
       const around = Math.max(1, Math.round(s.w / (ring ? 1.5 : 2.2)));
       const delay = 0.02 + (s.depth / (maxDepth + 1)) * 0.55;
@@ -208,17 +237,28 @@ window.Airway = { mount(canvas) {
       PS[i] = pts[i * 6 + 3]; PA[i] = pts[i * 6 + 4]; PD[i] = pts[i * 6 + 5];
     }
 
-    const count = reduced ? 0 : mobile ? 40 : 90;
+    const count = reduced ? 0 : mobile ? 50 : 110;
     // preallocated draw buffers (no per-frame garbage)
     bucketBuf = Array.from({ length: LEVELS }, () => new Float32Array(N * 3));
-    particles = Array.from({ length: count }, () => spawn(true));
+    particles = Array.from({ length: count }, spawn);
   }
 
-  function spawn(randomStart) {
+  // an air tracer follows one route trachea → terminal bronchiole
+  function spawn() {
     const path = [];
     for (let s = leaves[(Math.random() * leaves.length) | 0]; s; s = s.parent) path.push(s);
     path.reverse();
-    return { path, t: randomStart ? Math.random() * path.length : 0, speed: 0.02 + Math.random() * 0.025 };
+    const cum = [0];
+    for (const s of path) cum.push(cum[cum.length - 1] + Math.hypot(s.x2 - s.x1, s.y2 - s.y1, s.z2 - s.z1));
+    // lag: tracers enter one after another; reach: how deep this one gets
+    return { path, cum, lag: Math.random() * 1.4, reach: 0.6 + Math.random() * 0.4 };
+  }
+
+  // breathing cycle (5 s): inhale 2 s, exhale 3 s → lung volume 0…1, smooth
+  const CYCLE = 5, INHALE = 2;
+  function volume(t) {
+    const c = t % CYCLE;
+    return c < INHALE ? (1 - Math.cos(Math.PI * c / INHALE)) / 2 : (1 + Math.cos(Math.PI * (c - INHALE) / (CYCLE - INHALE))) / 2;
   }
 
   function resize() {
@@ -230,10 +270,12 @@ window.Airway = { mount(canvas) {
   }
 
   // world (x, y, z) → screen, with breathing, yaw rotation, perspective and mouse push
-  let S = 1, COS = 1, SIN = 0, PERSP = 1;
+  let V = 0, COS = 1, SIN = 0, PERSP = 1;
   const o = { x: 0, y: 0, z: 0, f: 1, n: 0 };
   function project(x, y, z) {
-    x = carina.x + (x - carina.x) * S; y = carina.y + (y - carina.y) * S; z *= S;
+    // inhalation: the diaphragm pulls the bases down, the chest widens a little
+    if (y > carina.y) y += (y - carina.y) * 0.055 * V;
+    x = CX + (x - CX) * (1 + 0.03 * V); z *= 1 + 0.03 * V;
     const rx = x - CX;
     const X = rx * COS + z * SIN, Z = -rx * SIN + z * COS;
     const f = PERSP / (PERSP - Z);
@@ -257,7 +299,7 @@ window.Airway = { mount(canvas) {
   const fills = Array.from({ length: LEVELS }, (_, b) => `rgba(${INK},${((b + 0.8) / LEVELS).toFixed(3)})`);
 
   // adaptive frame rate: if frames are slow, draw every other frame (≈30 fps)
-  let lastNow = 0, avg = 16, skip = false, odd = false;
+  let lastNow = 0, avg = 16, skip = false, odd = false, lastCycle = -1;
   function frame(now) {
     if (!alive) return;
     requestAnimationFrame(frame);
@@ -270,15 +312,15 @@ window.Airway = { mount(canvas) {
     if (growStart === null) growStart = now;
     const t = now / 1000;
     const grow = reduced ? 1 : Math.min(1, (now - growStart) / 3200);
-    const breath = Math.sin((t / 5) * Math.PI * 2);
+    V = reduced ? 0 : volume(t);
+    const cycle = Math.floor(t / CYCLE);
 
     // fast, snappy follow (was 0.15 / 0.06 / 0.04)
     m.sx += (m.x - m.sx) * 0.45; m.sy += (m.y - m.sy) * 0.45;
     m.k += ((m.inside ? 1 : 0) - m.k) * 0.2;
-    const targetYaw = reduced ? 0 : Math.sin(t * 0.18) * 0.22;
+    const targetYaw = reduced ? 0 : Math.sin(t * 0.18) * 0.1;   // calm sway
     m.yaw += (targetYaw - m.yaw) * 0.12;
     COS = Math.cos(m.yaw); SIN = Math.sin(m.yaw);
-    S = 1 + breath * 0.022;
     PERSP = U * 2.4;
 
     bucketLen.fill(0);
@@ -305,18 +347,18 @@ window.Airway = { mount(canvas) {
       ctx.fillStyle = fills[b]; ctx.fill();
     }
 
-    // inhaled air: brighter points travelling down the airways
-    if (grow > 0.6) {
-      const flow = (0.45 + (breath + 1) * 0.6) * (skip ? 2 : 1);   // keep speed when running at 30 fps
+    // air: tracers travel down to the alveoli while inhaling, back up and out while exhaling
+    if (grow > 0.6 && particles.length) {
+      if (cycle !== lastCycle) { lastCycle = cycle; particles = particles.map(spawn); }   // fresh air each breath
       ctx.beginPath();
-      for (let i = 0; i < particles.length; i++) {
-        let q = particles[i];
-        q.t += q.speed * flow;
-        if (q.t >= q.path.length) particles[i] = q = spawn(false);
-        const s = q.path[Math.floor(q.t)]; if (!s) continue;
-        const f = q.t - Math.floor(q.t);
+      for (const q of particles) {
+        const prog = V * (1 + q.lag) - q.lag;          // <0: still outside the body
+        if (prog <= 0) continue;
+        const total = q.cum[q.cum.length - 1], d = prog * q.reach * total;
+        let k = 0; while (k < q.path.length - 1 && q.cum[k + 1] < d) k++;
+        const s = q.path[k], f = Math.min(1, (d - q.cum[k]) / ((q.cum[k + 1] - q.cum[k]) || 1));
         const p = project(s.x1 + (s.x2 - s.x1) * f, s.y1 + (s.y2 - s.y1) * f, s.z1 + (s.z2 - s.z1) * f);
-        ctx.rect(p.x - 1.4, p.y - 1.4, 2.8, 2.8);
+        ctx.rect(p.x - 1.7, p.y - 1.7, 3.4, 3.4);
       }
       ctx.fillStyle = fills[LEVELS - 1]; ctx.fill();
     }

@@ -208,7 +208,10 @@
     const io = new IntersectionObserver(entries => entries.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
     }), { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-    $$("#page [data-reveal], #page .split").forEach(el => io.observe(el));
+    $$("#page [data-reveal], #page .split").forEach(el => {
+      if (el.closest(".hero")) requestAnimationFrame(() => el.classList.add("is-in"));   // above the fold
+      else io.observe(el);
+    });
     onCleanup(() => io.disconnect());
   }
   function statement() {
