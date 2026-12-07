@@ -5,7 +5,7 @@
       "date": "2026-11-24",
       "tag": "Organoids",
       "program": "epithelium",
-      "image": "",
+      "image": "https://images.unsplash.com/photo-1631557677599-ee5fe0b3440b?w=1600&q=80&auto=format&fit=crop",
       "title": "Growing mini-airways from a single nasal swab",
       "summary": "A new protocol turns a 10-minute nasal brush into patient-specific airway organoids in under three weeks.",
       "body": [
@@ -24,7 +24,7 @@
       "date": "2026-10-30",
       "tag": "Engineering",
       "program": "cfd",
-      "image": "",
+      "image": "https://images.unsplash.com/photo-1758435170505-e9b2772348c1?w=1600&q=80&auto=format&fit=crop",
       "title": "A 3D-printed child airway to test inhalers",
       "summary": "We printed a transparent replica of a 6-year-old's airway to see exactly where inhaled medicine lands.",
       "body": [
@@ -41,7 +41,7 @@
       "date": "2026-09-18",
       "tag": "Environment",
       "program": "pollution",
-      "image": "",
+      "image": "https://images.unsplash.com/photo-1680969295989-43b229a4fce3?w=1600&q=80&auto=format&fit=crop",
       "title": "Mapping the city's air, street by street",
       "summary": "120 low-cost sensors now stream PM2.5 and NO₂ data that we link to hospital admissions in real time.",
       "body": [
@@ -58,7 +58,7 @@
       "date": "2026-08-02",
       "tag": "Clinical",
       "program": "asthma",
-      "image": "",
+      "image": "https://images.unsplash.com/photo-1659366100463-9e29a63adcc2?w=1600&q=80&auto=format&fit=crop",
       "title": "Night-time breathing, measured at home",
       "summary": "300 participants in our severe asthma cohort now sleep with a wearable spirometer.",
       "body": [
@@ -75,7 +75,7 @@
       "date": "2026-06-15",
       "tag": "AI",
       "program": "cf",
-      "image": "",
+      "image": "https://images.unsplash.com/photo-1614308460927-5024ba2e1dcb?w=1600&q=80&auto=format&fit=crop",
       "title": "Teaching an algorithm to watch cilia beat",
       "summary": "A deep-learning tool measures ciliary beat frequency in seconds instead of hours.",
       "body": [
@@ -92,7 +92,7 @@
       "date": "2026-04-21",
       "tag": "Single-cell",
       "program": "copd",
-      "image": "",
+      "image": "https://images.unsplash.com/photo-1630959305790-4c956ce6c0b6?w=1600&q=80&auto=format&fit=crop",
       "title": "Building a cell atlas of the smallest airways",
       "summary": "Over 400,000 cells profiled to understand where COPD begins.",
       "body": [

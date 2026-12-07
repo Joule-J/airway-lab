@@ -15,7 +15,8 @@
         "Stem cells",
         "Regeneration"
       ],
-      "color": "#1F3DFF"
+      "color": "#1F3DFF",
+      "image": "https://images.unsplash.com/photo-1716833323041-eb8dd5c54aba?w=1600&q=80&auto=format&fit=crop"
     },
     {
       "id": "asthma",
@@ -32,7 +33,8 @@
         "Transcriptomics",
         "Biologics"
       ],
-      "color": "#0E9F8E"
+      "color": "#0E9F8E",
+      "image": "https://images.pexels.com/photos/30425668/pexels-photo-30425668.jpeg?auto=compress&cs=tinysrgb&w=1600"
     },
     {
       "id": "copd",
@@ -49,7 +51,8 @@
         "Biomarkers",
         "Early detection"
       ],
-      "color": "#E07A1F"
+      "color": "#E07A1F",
+      "image": "https://images.unsplash.com/photo-1616012480717-fd9867059ca0?w=1600&q=80&auto=format&fit=crop"
     },
     {
       "id": "cf",
@@ -66,7 +69,8 @@
         "Rheology",
         "Precision medicine"
       ],
-      "color": "#D6336C"
+      "color": "#D6336C",
+      "image": "https://images.unsplash.com/photo-1614935151651-0bea6508db6b?w=1600&q=80&auto=format&fit=crop"
     },
     {
       "id": "pollution",
@@ -83,7 +87,8 @@
         "Exposure",
         "Epidemiology"
       ],
-      "color": "#7048E8"
+      "color": "#7048E8",
+      "image": "https://images.unsplash.com/photo-1532300481631-0bc14f3b7699?w=1600&q=80&auto=format&fit=crop"
     },
     {
       "id": "cfd",
@@ -100,7 +105,8 @@
         "Drug delivery",
         "Modelling"
       ],
-      "color": "#2F9E44"
+      "color": "#2F9E44",
+      "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1600&q=80&auto=format&fit=crop"
     }
   ]
 }

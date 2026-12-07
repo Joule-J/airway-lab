@@ -7,7 +7,7 @@
       "group": "Lab Director",
       "focus": "Severe asthma, airway immunology",
       "bio": "Founded the lab in 2012 after a postdoc at Imperial College London. Pulmonologist and immunologist with 120+ publications.",
-      "photo": "",
+      "photo": "https://images.unsplash.com/photo-1790596685394-4a6c0ca886f2?w=640&h=800&fit=crop&crop=faces&q=80&auto=format",
       "programs": [
         "asthma",
         "copd",
@@ -29,7 +29,7 @@
       "group": "Faculty",
       "focus": "Epithelial stem cells, organoids",
       "bio": "Leads the regeneration program. Previously at the Hubrecht Institute.",
-      "photo": "",
+      "photo": "https://images.unsplash.com/photo-1792678624272-ff70bd82d8c8?w=640&h=800&fit=crop&crop=faces&q=80&auto=format",
       "programs": [
         "epithelium"
       ],
@@ -48,7 +48,7 @@
       "group": "Faculty",
       "focus": "Pulmonary imaging, COPD",
       "bio": "Radiologist turned imaging scientist building quantitative CT pipelines.",
-      "photo": "",
+      "photo": "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=640&h=800&fit=crop&crop=faces&q=80&auto=format",
       "programs": [
         "copd"
       ],
@@ -67,7 +67,7 @@
       "group": "Faculty",
       "focus": "Cystic fibrosis, mucus biophysics",
       "bio": "Biophysicist working at the boundary of fluids and cell biology.",
-      "photo": "",
+      "photo": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=640&h=800&fit=crop&crop=faces&q=80&auto=format",
       "programs": [
         "cf"
       ],
@@ -86,7 +86,7 @@
       "group": "Postdocs",
       "focus": "Environmental exposure",
       "bio": "Marie Skłodowska-Curie fellow studying particulate toxicity.",
-      "photo": "",
+      "photo": "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=640&h=800&fit=crop&crop=faces&q=80&auto=format",
       "programs": [
         "pollution"
       ],
@@ -104,7 +104,7 @@
       "group": "Postdocs",
       "focus": "Computational fluid dynamics",
       "bio": "Mechanical engineer modelling airflow in patient-specific airways.",
-      "photo": "",
+      "photo": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=640&h=800&fit=crop&crop=faces&q=80&auto=format",
       "programs": [
         "cfd"
       ],
@@ -122,7 +122,7 @@
       "group": "Postdocs",
       "focus": "Single-cell transcriptomics",
       "bio": "Computational biologist building the lab's single-cell atlas.",
-      "photo": "",
+      "photo": "https://images.unsplash.com/photo-1627161683077-e34782c24d81?w=640&h=800&fit=crop&crop=faces&q=80&auto=format",
       "programs": [
         "epithelium",
         "copd"
@@ -141,7 +141,7 @@
       "group": "PhD Students",
       "focus": "Basal cell plasticity",
       "bio": "Fourth-year PhD student in the regeneration program.",
-      "photo": "",
+      "photo": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=640&h=800&fit=crop&crop=faces&q=80&auto=format",
       "programs": [
         "epithelium"
       ],
@@ -159,7 +159,7 @@
       "group": "PhD Students",
       "focus": "Asthma endotypes",
       "bio": "Clinician-scientist in the severe asthma cohort.",
-      "photo": "",
+      "photo": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=640&h=800&fit=crop&crop=faces&q=80&auto=format",
       "programs": [
         "asthma"
       ],
@@ -177,7 +177,7 @@
       "group": "PhD Students",
       "focus": "Microbiome & exacerbations",
       "bio": "Studying how airway bacteria trigger COPD flare-ups.",
-      "photo": "",
+      "photo": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=640&h=800&fit=crop&crop=faces&q=80&auto=format",
       "programs": [
         "copd"
       ],
@@ -195,7 +195,7 @@
       "group": "PhD Students",
       "focus": "Inhaler particle deposition",
       "bio": "Builds the CFD meshes and validates them with 3D-printed airways.",
-      "photo": "",
+      "photo": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=640&h=800&fit=crop&crop=faces&q=80&auto=format",
       "programs": [
         "cfd"
       ],
@@ -213,7 +213,7 @@
       "group": "MSc Students",
       "focus": "Ciliary beat analysis",
       "bio": "Developing a deep-learning tool for ciliary beat frequency.",
-      "photo": "",
+      "photo": "https://images.unsplash.com/photo-1765005204058-10418f5123c5?w=640&h=800&fit=crop&crop=faces&q=80&auto=format",
       "programs": [
         "cf"
       ],
@@ -231,7 +231,7 @@
       "group": "MSc Students",
       "focus": "Urban sensor data",
       "bio": "Joins air quality data with hospital admissions.",
-      "photo": "",
+      "photo": "https://images.unsplash.com/photo-1595211877493-41a4e5f236b3?w=640&h=800&fit=crop&crop=faces&q=80&auto=format",
       "programs": [
         "pollution"
       ],
@@ -249,7 +249,7 @@
       "group": "Staff",
       "focus": "Operations & biosafety",
       "bio": "Keeps the lab running — and everyone safe.",
-      "photo": "",
+      "photo": "https://images.unsplash.com/photo-1781888681811-332968760c2a?w=640&h=800&fit=crop&crop=faces&q=80&auto=format",
       "programs": [
         "cf",
         "epithelium"
@@ -268,7 +268,7 @@
       "group": "Staff",
       "focus": "Cell culture core",
       "bio": "Runs the air–liquid interface culture core facility.",
-      "photo": "",
+      "photo": "https://images.unsplash.com/photo-1629425733761-caae3b5f2e50?w=640&h=800&fit=crop&crop=faces&q=80&auto=format",
       "programs": [
         "epithelium"
       ],
@@ -286,7 +286,7 @@
       "group": "Alumni",
       "focus": "Airway smooth muscle",
       "bio": "Completed his PhD on airway remodelling in severe asthma.",
-      "photo": "",
+      "photo": "https://images.unsplash.com/photo-1624395213232-ea2bcd36b865?w=640&h=800&fit=crop&crop=faces&q=80&auto=format",
       "programs": [
         "asthma"
       ],
@@ -304,7 +304,7 @@
       "group": "Alumni",
       "focus": "Organoid models",
       "bio": "Built the first airway organoid line in the lab.",
-      "photo": "",
+      "photo": "https://images.unsplash.com/photo-1765005204227-bf58bcdd4449?w=640&h=800&fit=crop&crop=faces&q=80&auto=format",
       "programs": [
         "epithelium"
       ],
@@ -322,7 +322,7 @@
       "group": "Alumni",
       "focus": "Air quality analytics",
       "bio": "Linked sensor data with emergency admissions.",
-      "photo": "",
+      "photo": "https://images.unsplash.com/photo-1760543998147-117ae5649c5c?w=640&h=800&fit=crop&crop=faces&q=80&auto=format",
       "programs": [
         "pollution"
       ],
