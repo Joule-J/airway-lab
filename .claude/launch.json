@@ -1,7 +1,23 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "site", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "8787"], "port": 8787 },
-    { "name": "site-alt", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "8788"], "port": 8788 }
+    {
+      "name": "site",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "tools/serve.py",
+        "8787"
+      ],
+      "port": 8787
+    },
+    {
+      "name": "site-alt",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "tools/serve.py",
+        "8788"
+      ],
+      "port": 8788
+    }
   ]
 }

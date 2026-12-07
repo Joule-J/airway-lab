@@ -13,6 +13,13 @@
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const pageName = () => document.body.dataset.page;
 
+  /* clean URLs: GitHub Pages serves /research for research.html, so show the address
+     without ".html" (old links like /research.html or /index.html still work) */
+  if (/\.html$/.test(location.pathname)) {
+    const clean = location.pathname.replace(/(^|\/)index\.html$/, "$1").replace(/\.html$/, "");
+    history.replaceState(history.state, "", clean + location.search + location.hash);
+  }
+
   /* ---------------- very light smooth scrolling (Lenis) ----------------
      lerp 0.16 (default 0.1) = only a touch of smoothing; off for reduced motion
      or if the CDN script didn't load. */
@@ -84,13 +91,13 @@
   };
 
   /* ---------------- shared chrome (rendered once) ---------------- */
-  const links = [["index.html", "Home", "home"], ["research.html", "Research", "research"], ["projects.html", "Projects", "projects"], ["team.html", "People", "team"], ["publications.html", "Publications", "publications"]];
+  const links = [["./", "Home", "home"], ["research", "Research", "research"], ["projects", "Projects", "projects"], ["team", "People", "team"], ["publications", "Publications", "publications"]];
   const activeFor = { person: "team", project: "projects", "news-item": "home", program: "research" };
 
   function chrome() {
     document.body.insertAdjacentHTML("afterbegin", `
       <header class="header"><div class="container header__in">
-        <a href="index.html" class="logo" aria-label="${esc(L.name)} home">${logoMark}
+        <a href="./" class="logo" aria-label="${esc(L.name)} home">${logoMark}
           <span class="logo__text"><span class="logo__name">${esc(L.name)} Lab</span><span class="logo__sub">Respiratory Research</span></span></a>
         <nav class="nav">${links.map(([h, t, p]) => `<a href="${h}" data-nav="${p}">${t}</a>`).join("")}</nav>
         <a class="header__cta" href="#contact">Get in touch</a>
@@ -104,7 +111,7 @@
     document.body.insertAdjacentHTML("beforeend", `
       <footer class="site-footer" id="contact"><div class="container">
         <div class="sf__top">
-          <a href="index.html" class="logo">${logoMark}<span class="logo__text"><span class="logo__name">${esc(L.name)} Lab</span><span class="logo__sub">${esc(L.institution)}</span></span></a>
+          <a href="./" class="logo">${logoMark}<span class="logo__text"><span class="logo__name">${esc(L.name)} Lab</span><span class="logo__sub">${esc(L.institution)}</span></span></a>
           <nav class="sf__nav">${links.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}</nav>
         </div>
         <div class="sf__bottom">
@@ -136,7 +143,8 @@
     const href = a.getAttribute("href") || "";
     if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:")) return false;
     const u = new URL(href, location.href);
-    return u.origin === location.origin && /(\.html|\/)$/.test(u.pathname);
+    // site pages: "/", "/research" (clean URL) or a legacy "/research.html"
+    return u.origin === location.origin && /(\.html|\/|\/[^./]+)$/.test(u.pathname);
   };
 
   let navigating = false;
@@ -278,9 +286,9 @@
       <span class="rcard__go">${icon.diag}</span>
     </a>`;
 
-  const personUrl = m => `person.html?id=${encodeURIComponent(m.id)}`;
-  const programUrl = r => `program.html?id=${encodeURIComponent(r.id)}`;
-  const projectUrl = p => `project.html?id=${encodeURIComponent(p.id)}`;
+  const personUrl = m => `person?id=${encodeURIComponent(m.id)}`;
+  const programUrl = r => `program?id=${encodeURIComponent(r.id)}`;
+  const projectUrl = p => `project?id=${encodeURIComponent(p.id)}`;
   const memberCard = (m, i = 0) => `
     <a class="member" href="${personUrl(m)}" data-group="${esc(m.group)}" data-reveal style="--d:${(i % 4) * 0.07}s">
       <div class="member__photo">${avatar(m)}<div class="member__bio">${esc(m.bio)}<div class="mono">View profile →</div></div></div>
@@ -346,7 +354,7 @@
   }
 
   /* ---------------- news ---------------- */
-  const newsUrl = n => `news.html?id=${encodeURIComponent(n.id)}`;
+  const newsUrl = n => `news?id=${encodeURIComponent(n.id)}`;
   const newsSorted = () => [...L.news].filter(n => n.id).sort((a, b) => String(b.date).localeCompare(String(a.date)));
   const newsMotif = { funding: "flask", milestone: "lungs", conference: "microscope", award: "molecule", hiring: "cells", publication: "petri" };
   const newsCover = n => n.image
@@ -446,7 +454,7 @@
     const root = $("[data-program]");
     if (idx < 0) {
       root.innerHTML = `<div class="container" style="padding-block:200px 80px"><h1 class="d-2">Program not found.</h1>
-        <p class="lead" style="margin:20px 0 32px">This research program doesn't exist or has moved.</p><a class="btn" href="research.html">All research ${icon.arrow}</a></div>`;
+        <p class="lead" style="margin:20px 0 32px">This research program doesn't exist or has moved.</p><a class="btn" href="research">All research ${icon.arrow}</a></div>`;
       return;
     }
     const r = L.research[idx];
@@ -464,7 +472,7 @@
     root.innerHTML = `
       <article class="article program" style="--c:${esc(r.color)}">
         <header class="article__head container">
-          <div class="crumbs mono"><a href="index.html">Home</a><span>/</span><a href="research.html">Research</a><span>/</span><span>${esc(r.number)}</span></div>
+          <div class="crumbs mono"><a href="./">Home</a><span>/</span><a href="research">Research</a><span>/</span><span>${esc(r.number)}</span></div>
           <div class="article__meta mono"><span>Program ${esc(r.number)}</span><span class="pcard__tag"><i style="background:${esc(r.color)}"></i> ${esc(r.status)}</span>${r.years ? `<span>${esc(r.years)}</span>` : ""}</div>
           <h1 class="d-1 split">${esc(r.title)}</h1>
           ${r.short ? `<p class="lead article__sum" data-reveal>${esc(r.short)}</p>` : ""}
@@ -479,7 +487,7 @@
               <div><span class="mono muted">Status</span><span>${esc(r.status || "—")}</span></div>
               <div><span class="mono muted">Period</span><span>${esc(r.years || "—")}</span></div>
               <div><span class="mono muted">Funding</span><span>${esc(r.funding || "—")}</span></div>
-              <div><span class="mono muted">Papers</span><a href="publications.html?topic=${esc(r.id)}">${pubs.length} publication${pubs.length === 1 ? "" : "s"}</a></div>
+              <div><span class="mono muted">Papers</span><a href="publications?topic=${esc(r.id)}">${pubs.length} publication${pubs.length === 1 ? "" : "s"}</a></div>
             </div>
             ${r.tags.length ? `<div class="tags">${r.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : ""}
             ${shareBox(r.title, r.short || r.description, url)}
@@ -489,17 +497,17 @@
       </article>
 
       ${projs.length ? `<section class="section section--soft"><div class="container">
-        <div class="sec-head"><span class="mono label">Projects</span><h2 class="d-2">Current work</h2><a class="link-arrow" href="projects.html">All projects ${icon.arrow}</a></div>
+        <div class="sec-head"><span class="mono label">Projects</span><h2 class="d-2">Current work</h2><a class="link-arrow" href="projects">All projects ${icon.arrow}</a></div>
         <div class="pgrid">${projs.map(projectCard).join("")}</div>
       </div></section>` : ""}
 
       ${people.length ? `<section class="section"><div class="container">
-        <div class="sec-head"><span class="mono label">People</span><h2 class="d-2">The team <em>${people.length}</em></h2><a class="link-arrow" href="team.html">All people ${icon.arrow}</a></div>
+        <div class="sec-head"><span class="mono label">People</span><h2 class="d-2">The team <em>${people.length}</em></h2><a class="link-arrow" href="team">All people ${icon.arrow}</a></div>
         <div class="team-grid">${people.map(memberCard).join("")}</div>
       </div></section>` : ""}
 
       ${pubs.length ? `<section class="section"><div class="container">
-        <div class="sec-head"><span class="mono label">Publications</span><h2 class="d-2">Selected papers <em>${pubs.length}</em></h2><a class="link-arrow" href="publications.html?topic=${esc(r.id)}">All papers ${icon.arrow}</a></div>
+        <div class="sec-head"><span class="mono label">Publications</span><h2 class="d-2">Selected papers <em>${pubs.length}</em></h2><a class="link-arrow" href="publications?topic=${esc(r.id)}">All papers ${icon.arrow}</a></div>
         <div class="pubs">${pubs.map(pubRow).join("")}</div>
       </div></section>` : ""}
 
@@ -529,7 +537,7 @@
     const root = $("[data-project]");
     if (!p) {
       root.innerHTML = `<div class="container" style="padding-block:200px 80px"><h1 class="d-2">Project not found.</h1>
-        <p class="lead" style="margin:20px 0 32px">This project doesn't exist or has moved.</p><a class="btn" href="projects.html">All projects ${icon.arrow}</a></div>`;
+        <p class="lead" style="margin:20px 0 32px">This project doesn't exist or has moved.</p><a class="btn" href="projects">All projects ${icon.arrow}</a></div>`;
       return;
     }
     const r = researchById(p.program);
@@ -542,7 +550,7 @@
     root.innerHTML = `
       <article class="article">
         <header class="article__head container">
-          <div class="crumbs mono"><a href="index.html">Home</a><span>/</span><a href="projects.html">Projects</a><span>/</span><span>${esc(p.tag)}</span></div>
+          <div class="crumbs mono"><a href="./">Home</a><span>/</span><a href="projects">Projects</a><span>/</span><span>${esc(p.tag)}</span></div>
           <div class="article__meta mono"><span>${fmtDate(p.date)}</span><span class="pcard__tag">${esc(p.tag)}</span>${r ? `<a href="${programUrl(r)}"><i style="background:${esc(r.color)}"></i>${esc(r.title)}</a>` : ""}</div>
           <h1 class="d-1 split">${esc(p.title)}</h1>
           <p class="lead article__sum" data-reveal>${esc(p.summary)}</p>
@@ -557,7 +565,7 @@
         </div>
       </article>
       <section class="section section--soft"><div class="container">
-        <div class="sec-head"><span class="mono label">More projects</span><h2 class="d-2">Keep reading</h2><a class="link-arrow" href="projects.html">All projects ${icon.arrow}</a></div>
+        <div class="sec-head"><span class="mono label">More projects</span><h2 class="d-2">Keep reading</h2><a class="link-arrow" href="projects">All projects ${icon.arrow}</a></div>
         <div class="pgrid">${related.map(projectCard).join("")}</div>
       </div></section>`;
 
@@ -571,7 +579,7 @@
     const root = $("[data-news-item]");
     if (idx < 0) {
       root.innerHTML = `<div class="container" style="padding-block:200px 80px"><h1 class="d-2">News not found.</h1>
-        <p class="lead" style="margin:20px 0 32px">This news item doesn't exist or has moved.</p><a class="btn" href="index.html#news">All news ${icon.arrow}</a></div>`;
+        <p class="lead" style="margin:20px 0 32px">This news item doesn't exist or has moved.</p><a class="btn" href="./#news">All news ${icon.arrow}</a></div>`;
       return;
     }
     const n = list[idx];
@@ -584,7 +592,7 @@
     root.innerHTML = `
       <article class="article">
         <header class="article__head container">
-          <div class="crumbs mono"><a href="index.html">Home</a><span>/</span><a href="index.html#news">News</a><span>/</span><span>${esc(n.tag)}</span></div>
+          <div class="crumbs mono"><a href="./">Home</a><span>/</span><a href="./#news">News</a><span>/</span><span>${esc(n.tag)}</span></div>
           <div class="article__meta mono"><span>${fmtDate(n.date)}</span><span class="pcard__tag">${esc(n.tag)}</span></div>
           <h1 class="d-1 split">${esc(n.title)}</h1>
           ${n.summary ? `<p class="lead article__sum" data-reveal>${esc(n.summary)}</p>` : ""}
@@ -600,7 +608,7 @@
         ${newer ? `<a href="${newsUrl(newer)}" style="text-align:right"><span class="mono muted">Newer →</span><strong>${esc(newer.title)}</strong></a>` : "<span></span>"}
       </nav>
       ${more.length ? `<section class="section section--soft"><div class="container">
-        <div class="sec-head"><span class="mono label">More news</span><h2 class="d-2">Keep reading</h2><a class="link-arrow" href="index.html#news">All news ${icon.arrow}</a></div>
+        <div class="sec-head"><span class="mono label">More news</span><h2 class="d-2">Keep reading</h2><a class="link-arrow" href="./#news">All news ${icon.arrow}</a></div>
         <div class="pgrid">${more.map(newsCard).join("")}</div>
       </div></section>` : ""}`;
 
@@ -653,7 +661,7 @@
     const root = $("[data-person]");
     if (idx < 0) {
       root.innerHTML = `<div class="container" style="padding-block:200px 80px"><h1 class="d-2">Person not found.</h1>
-        <p class="lead" style="margin:20px 0 32px">This profile doesn't exist or has moved.</p><a class="btn" href="team.html">Back to people ${icon.arrow}</a></div>`;
+        <p class="lead" style="margin:20px 0 32px">This profile doesn't exist or has moved.</p><a class="btn" href="team">Back to people ${icon.arrow}</a></div>`;
       return;
     }
     const m = L.team[idx];
@@ -667,7 +675,7 @@
 
     root.innerHTML = `
       <section class="page-hero person-hero"><div class="container">
-        <div class="crumbs mono"><a href="index.html">Home</a><span>/</span><a href="team.html">People</a><span>/</span><span>${esc(m.name)}</span></div>
+        <div class="crumbs mono"><a href="./">Home</a><span>/</span><a href="team">People</a><span>/</span><span>${esc(m.name)}</span></div>
         <div class="person">
           <div class="person__photo member__photo" data-reveal>${avatar(m)}</div>
           <div class="person__main">
@@ -708,7 +716,7 @@
       </div></section>
 
       ${colleagues.length ? `<section class="section section--soft"><div class="container">
-        <div class="sec-head"><span class="mono label">Works with</span><h2 class="d-2">Colleagues</h2><a class="link-arrow" href="team.html">All people ${icon.arrow}</a></div>
+        <div class="sec-head"><span class="mono label">Works with</span><h2 class="d-2">Colleagues</h2><a class="link-arrow" href="team">All people ${icon.arrow}</a></div>
         <div class="team-grid">${colleagues.map(memberCard).join("")}</div>
       </div></section>` : ""}
 
