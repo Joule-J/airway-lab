@@ -52,6 +52,7 @@
   ],
   "mission": {
     "statement": "We exist to understand how the airway breathes, defends and repairs itself — and to turn that knowledge into better care for the half a billion people living with chronic respiratory disease.",
+    "text": "Chronic respiratory diseases such as asthma, COPD and cystic fibrosis affect hundreds of millions of people, yet many of the basic processes behind them remain poorly understood. Our laboratory studies the airway as a living system: the cells that line it, the mucus and cilia that keep it clean, the immune signals that protect it, and the air that flows through it every second of our lives. We combine patient-derived organoids, single-cell sequencing, clinical cohorts and computational models of airflow, so that each question can be looked at from the cell up to the whole lung. Much of our work starts in the clinic, with patients and physicians at our partner hospitals, and we try to bring what we learn back to them as quickly as possible. We believe good science is open and shared, so we publish our data and tools whenever we can. Above all, we are a place for training: students, clinicians and engineers learn here side by side, and carry this way of working into the next generation of respiratory research.",
     "pillars": [
       {
         "title": "Understand",

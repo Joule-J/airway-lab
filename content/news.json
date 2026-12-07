@@ -1,29 +1,64 @@
 {
   "news": [
     {
+      "id": "erc-consolidator-grant",
       "date": "2026-11-18",
       "title": "ERC Consolidator Grant awarded to the regeneration program",
-      "tag": "Funding"
+      "tag": "Funding",
+      "summary": "A five-year European Research Council grant will fund our work on how the airway lining repairs itself after injury.",
+      "body": [
+        "The European Research Council has awarded an ERC Consolidator Grant to the lab's airway regeneration program, securing funding until 2031.",
+        "The project will follow basal stem cells in patient-derived organoids to understand why repair goes wrong in chronic disease, and which signals could set it right again.",
+        "The grant also funds two new PhD positions and a postdoctoral fellow, who will join the team in 2027."
+      ]
     },
     {
+      "id": "asthma-cohort-1200",
       "date": "2026-10-02",
       "title": "Our asthma cohort reaches 1,200 participants",
-      "tag": "Milestone"
+      "tag": "Milestone",
+      "summary": "Patients from three partner hospitals now take part in our long-term study of how asthma changes over time.",
+      "body": [
+        "Our longitudinal asthma cohort has reached 1,200 participants across three partner hospitals, making it one of the largest in the region.",
+        "Each participant contributes lung-function tests, nasal brushings and air-quality data from home, collected every six months.",
+        "We thank every participant and the clinical teams who made this possible. Recruitment continues in 2027."
+      ]
     },
     {
+      "id": "ers-congress-talks",
       "date": "2026-09-12",
       "title": "Three talks accepted at the ERS International Congress",
-      "tag": "Conference"
+      "tag": "Conference",
+      "summary": "Lab members presented new work on organoids, airflow modelling and pollution exposure at Europe's largest respiratory meeting.",
+      "body": [
+        "Three abstracts from the lab were selected for oral presentation at the European Respiratory Society International Congress.",
+        "The talks covered drug testing in airway organoids, computational models of airflow in narrowed bronchi, and the effect of fine particulate pollution on the airway lining.",
+        "Slides and posters are available on request."
+      ]
     },
     {
+      "id": "young-investigator-award",
       "date": "2026-07-25",
       "title": "Emre Koç wins Young Investigator Award",
-      "tag": "Award"
+      "tag": "Award",
+      "summary": "The award recognises Emre's doctoral work on mucociliary clearance in cystic fibrosis.",
+      "body": [
+        "Emre Koç, PhD candidate in the lab, has received a Young Investigator Award for his research on mucociliary clearance in cystic fibrosis.",
+        "His work combines high-speed imaging of ciliary beating with patient-derived cell models to measure how new therapies restore mucus transport.",
+        "Congratulations, Emre!"
+      ]
     },
     {
+      "id": "open-positions-2026",
       "date": "2026-05-04",
       "title": "Open positions: 2 PhD students, 1 postdoc",
-      "tag": "Hiring"
+      "tag": "Hiring",
+      "summary": "We are looking for curious people to join our work on airway regeneration, airflow modelling and single-cell omics.",
+      "body": [
+        "The lab is recruiting two PhD students and one postdoctoral fellow.",
+        "PhD projects are available in airway regeneration and computational airflow; the postdoctoral position focuses on single-cell omics of the diseased airway.",
+        "To apply, send a CV and a short letter describing your interests to the lab's email address. Applications are reviewed on a rolling basis."
+      ]
     }
   ]
 }

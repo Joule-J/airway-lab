@@ -56,6 +56,7 @@ collections:
             widget: object
             fields:
               - { name: statement, label: Misyon cümlesi, widget: text }
+              - { name: text, label: Misyon açıklaması (cümlenin altındaki düz metin), widget: text, required: false }
               - name: pillars
                 label: Sütunlar
                 label_singular: Sütun
@@ -115,7 +116,9 @@ collections:
               - { name: number, label: Numara (ör. 01), widget: string }
               - { name: title, label: Başlık, widget: string }
               - { name: short, label: Kısa açıklama, widget: string }
-              - { name: description, label: Açıklama, widget: text }
+              - { name: description, label: Açıklama (program sayfasının ilk paragrafı), widget: text }
+              - { name: body, label: Ek paragraflar (program sayfası), label_singular: Paragraf, widget: list, required: false, field: { name: paragraph, label: Paragraf, widget: text } }
+              - { name: image, label: Kapak görseli (boşsa çizim gösterilir), widget: image, required: false }
               - name: lead
                 label: Program lideri
                 widget: relation
@@ -236,16 +239,20 @@ collections:
 
       # ------------------------------------------------------------- DUYURULAR
       - name: news
-        label: Kısa duyurular
+        label: Gündem / Haberler
         icon: campaign
         file: content/news.json
         fields:
           - name: news
-            label: Duyurular
-            label_singular: Duyuru
+            label: Haberler (ana sayfadaki slider + her haberin kendi sayfası)
+            label_singular: Haber
             widget: list
             summary: "{{fields.date}} — {{fields.title}}"
             fields:
+              - { name: id, label: "Kimlik (URL'de görünür, ör. erc-grant)", widget: string, pattern: ['^[a-z0-9-]+$', "Sadece küçük harf, rakam ve tire"] }
               - { name: date, label: Tarih, widget: datetime, type: date, default: "{{now}}" }
               - { name: title, label: Başlık, widget: string }
-              - { name: tag, label: Etiket, widget: string }
+              - { name: tag, label: Etiket (ör. Funding, Award), widget: string }
+              - { name: image, label: Görsel (boşsa otomatik çizilir), widget: image, required: false }
+              - { name: summary, label: Özet (slider kartında görünür), widget: text }
+              - { name: body, label: Paragraflar, label_singular: Paragraf, widget: list, required: false, field: { name: paragraph, label: Paragraf, widget: text } }

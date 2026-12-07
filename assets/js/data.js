@@ -24,11 +24,11 @@
       partners: arr(site.partners),
       mission: { statement: "", ...site.mission, pillars: arr(site.mission?.pillars) },
       now: { updated: "", summary: "", ...site.now, items: arr(site.now?.items) },
-      research: arr(research.programs).map(r => ({ ...r, tags: arr(r.tags) })),
+      research: arr(research.programs).map(r => ({ ...r, tags: arr(r.tags), body: arr(r.body) })),
       team: arr(team.members).map(m => ({ ...m, programs: arr(m.programs), education: arr(m.education) })),
       publications: arr(publications.publications).map(p => ({ ...p, tags: arr(p.tags) })),
       projects: arr(projects.projects).map(p => ({ ...p, body: arr(p.body), team: arr(p.team) })),
-      news: arr(news.news)
+      news: arr(news.news).map(n => ({ ...n, body: arr(n.body) }))
     };
     window.LAB = lab;
     return lab;

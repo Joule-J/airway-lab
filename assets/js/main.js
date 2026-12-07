@@ -13,6 +13,13 @@
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const pageName = () => document.body.dataset.page;
 
+  /* ---------------- very light smooth scrolling (Lenis) ----------------
+     lerp 0.16 (default 0.1) = only a touch of smoothing; off for reduced motion
+     or if the CDN script didn't load. */
+  const lenis = !reduced && window.Lenis ? new window.Lenis({ autoRaf: true, lerp: 0.16, wheelMultiplier: 0.95, anchors: true }) : null;
+  const jumpTo = target => lenis ? lenis.scrollTo(target, { immediate: true, force: true }) :
+    (typeof target === "number" ? scrollTo({ top: target, behavior: "instant" }) : target.scrollIntoView({ behavior: "instant", block: "start" }));
+
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const icon = {
     arrow: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h12M9 3l5 5-5 5"/></svg>`,
@@ -78,7 +85,7 @@
 
   /* ---------------- shared chrome (rendered once) ---------------- */
   const links = [["index.html", "Home", "home"], ["research.html", "Research", "research"], ["projects.html", "Projects", "projects"], ["team.html", "People", "team"], ["publications.html", "Publications", "publications"]];
-  const activeFor = { person: "team", project: "projects" };
+  const activeFor = { person: "team", project: "projects", "news-item": "home", program: "research" };
 
   function chrome() {
     document.body.insertAdjacentHTML("afterbegin", `
@@ -150,8 +157,10 @@
         const desc = doc.querySelector('meta[name="description"]');
         if (desc) $('meta[name="description"]')?.setAttribute("content", desc.getAttribute("content"));
         if (push) history.pushState({}, "", u.href);
-        scrollTo({ top: 0, behavior: "instant" });
+        jumpTo(0);
         initPage();
+        const anchor = u.hash && document.getElementById(decodeURIComponent(u.hash.slice(1)));
+        if (anchor) jumpTo(anchor);
       };
       if (document.startViewTransition && !reduced) {
         await document.startViewTransition(swap).finished;
@@ -259,7 +268,7 @@
 
   /* ---------------- templates ---------------- */
   const researchCard = (r, i) => `
-    <a class="rcard" href="research.html#${esc(r.id)}" style="--c:${esc(r.color)};--d:${(i % 3) * 0.08}s" data-reveal>
+    <a class="rcard" href="${programUrl(r)}" style="--c:${esc(r.color)};--d:${(i % 3) * 0.08}s" data-reveal>
       <div class="rcard__top"><span class="mono rcard__num">${esc(r.number)} / ${String(L.research.length).padStart(2, "0")}</span><span class="rcard__dot"></span></div>
       <div class="rcard__art">${art[r.id] || ""}</div>
       <div><h3 class="d-4">${esc(r.title)}</h3><p>${esc(r.short)}</p></div>
@@ -267,6 +276,7 @@
     </a>`;
 
   const personUrl = m => `person.html?id=${encodeURIComponent(m.id)}`;
+  const programUrl = r => `program.html?id=${encodeURIComponent(r.id)}`;
   const projectUrl = p => `project.html?id=${encodeURIComponent(p.id)}`;
   const memberCard = (m, i = 0) => `
     <a class="member" href="${personUrl(m)}" data-group="${esc(m.group)}" data-reveal style="--d:${(i % 4) * 0.07}s">
@@ -309,53 +319,193 @@
       <a class="btn" href="mailto:${esc(L.email)}?subject=Application">Apply by email ${icon.arrow}</a>
     </aside>`;
 
+  /* ---------------- share box (project & news pages) ---------------- */
+  const shareBox = (title, text, url) => `
+    <div class="share">
+      <span class="mono muted">Share</span>
+      <button class="share__btn" data-share>${icon.share}<span>Share</span></button>
+      <button class="share__btn" data-copy>${icon.link}<span>Copy link</span></button>
+      <a class="share__btn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}"><b>X</b><span>Post</span></a>
+      <a class="share__btn" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}"><b>in</b><span>LinkedIn</span></a>
+      <a class="share__btn" href="mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(text + "\n\n" + url)}"><b>@</b><span>Email</span></a>
+    </div>`;
+  function wireShare(title, text, url) {
+    const toast = msg => {
+      let t = $(".toast"); if (!t) { t = document.createElement("div"); t.className = "toast"; document.body.append(t); }
+      t.textContent = msg; t.classList.add("is-on"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("is-on"), 1800);
+    };
+    const copy = () => navigator.clipboard?.writeText(url).then(() => toast("Link copied"), () => toast(url));
+    $("[data-copy]").addEventListener("click", copy);
+    $("[data-share]").addEventListener("click", () => {
+      if (navigator.share) navigator.share({ title, text, url }).catch(() => {});
+      else copy();
+    });
+  }
+
+  /* ---------------- news ---------------- */
+  const newsUrl = n => `news.html?id=${encodeURIComponent(n.id)}`;
+  const newsSorted = () => [...L.news].filter(n => n.id).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const newsMotif = { funding: "flask", milestone: "lungs", conference: "microscope", award: "molecule", hiring: "cells", publication: "petri" };
+  const newsCover = n => n.image
+    ? `<img src="${esc(n.image)}" alt="${esc(n.title)}" loading="lazy">`
+    : `<div class="cover" style="--c:#6b7a8f"><img class="cover__art" src="assets/img/deco/${newsMotif[String(n.tag).toLowerCase()] || "bronchi"}.svg" alt="" loading="lazy" onerror="this.remove()"></div>`;
+  const newsCard = n => `
+    <a class="pcard ncard" href="${newsUrl(n)}">
+      <div class="pcard__img">${newsCover(n)}</div>
+      <div class="pcard__meta mono"><span>${fmtDate(n.date)}</span><span class="pcard__tag">${esc(n.tag)}</span></div>
+      <h3 class="pcard__title">${esc(n.title)}</h3>
+      ${n.summary ? `<p class="pcard__sum">${esc(n.summary)}</p>` : ""}
+      <span class="link-arrow ncard__more">Read more ${icon.arrow}</span>
+    </a>`;
+
+  // big image slide for the home slider: title + short summary inside the picture
+  const newsSlide = n => `
+    <a class="ncard nslide" href="${newsUrl(n)}">
+      <div class="nslide__img">${newsCover(n)}</div>
+      <div class="nslide__text">
+        <div class="nslide__meta mono"><span>${fmtDate(n.date)}</span><span class="nslide__tag">${esc(n.tag)}</span></div>
+        <h3 class="nslide__title">${esc(n.title)}</h3>
+        ${n.summary ? `<p class="nslide__sum">${esc(n.summary)}</p>` : ""}
+        <span class="nslide__more">Read more ${icon.arrow}</span>
+      </div>
+    </a>`;
+
+  function slider() {
+    const vp = $("[data-slider]"), track = $("[data-news]");
+    if (!vp || !track) return;
+    const cards = $$(".ncard", track);
+    const dots = $("[data-dots]");
+    const step = () => (cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : vp.clientWidth);
+    const index = () => Math.round(vp.scrollLeft / step());
+    const maxIndex = () => Math.max(0, Math.round((vp.scrollWidth - vp.clientWidth) / step()));
+    const to = i => vp.scrollTo({ left: Math.max(0, Math.min(i, maxIndex())) * step(), behavior: reduced ? "auto" : "smooth" });
+    const renderDots = () => {
+      const n = maxIndex() + 1;
+      dots.innerHTML = n > 1 ? Array.from({ length: n }, (_, i) => `<button aria-label="Go to news ${i + 1}"></button>`).join("") : "";
+      $$("button", dots).forEach((b, i) => b.addEventListener("click", () => { to(i); restart(); }));
+      sync();
+    };
+    const sync = () => {
+      const i = index(), m = maxIndex();
+      $$("button", dots).forEach((b, k) => b.classList.toggle("is-active", k === i));
+      $("[data-prev]").disabled = i <= 0;
+      $("[data-next]").disabled = i >= m;
+    };
+    $("[data-prev]").innerHTML = `<span style="display:inline-flex;transform:scaleX(-1)">${icon.arrow}</span>`;
+    $("[data-next]").innerHTML = icon.arrow;
+    $("[data-prev]").addEventListener("click", () => { to(index() - 1); restart(); });
+    $("[data-next]").addEventListener("click", () => { to(index() + 1); restart(); });
+    listen(vp, "scroll", () => requestAnimationFrame(sync), { passive: true });
+    listen(window, "resize", renderDots);
+
+    // auto-advance, paused while hovered / focused
+    let timer = null, paused = false;
+    const tick = () => { if (!paused && !document.hidden) to(index() >= maxIndex() ? 0 : index() + 1); };
+    const restart = () => { clearInterval(timer); if (!reduced) timer = setInterval(tick, 6000); };
+    listen(vp, "pointerenter", () => (paused = true));
+    listen(vp, "pointerleave", () => (paused = false));
+    listen(vp, "focusin", () => (paused = true));
+    listen(vp, "focusout", () => (paused = false));
+    onCleanup(() => clearInterval(timer));
+    renderDots(); restart();
+  }
+
   /* ---------------- pages ---------------- */
   function renderHome() {
-    const M = L.mission, N = L.now;
+    const M = L.mission;
+    $("[data-tagline]").textContent = L.tagline || "";
+    $$("#page [data-icon]").forEach(e => (e.outerHTML = icon[e.dataset.icon] || ""));
     $("[data-mission]").textContent = M.statement;
+    const mt = $("[data-mission-text]");
+    if (M.text) mt.textContent = M.text; else mt.remove();
     $("[data-pillars]").innerHTML = M.pillars.map((p, i) => `
       <div class="pillar" data-reveal style="--d:${i * 0.08}s"><h3 class="d-4">${esc(p.title)}</h3><p class="muted">${esc(p.text)}</p></div>`).join("");
-    $("[data-now-summary]").textContent = N.summary;
-    $("[data-now]").innerHTML = N.items.map((it, i) => `
-      <li data-reveal style="--d:${i * 0.06}s"><span class="mono muted">${esc(it.label)}</span><p>${esc(it.text)}</p></li>`).join("");
-    $("[data-now-updated]").textContent = N.updated;
-    $$("[data-founded]").forEach(e => (e.textContent = L.founded));
-    $$("[data-team-count]").forEach(e => (e.textContent = L.team.length));
-    $$("[data-pub-count]").forEach(e => (e.textContent = L.publications.length));
-    $$("[data-research-count]").forEach(e => (e.textContent = L.research.length));
+    const news = newsSorted();
+    $("[data-news]").innerHTML = news.length ? news.map(newsSlide).join("") : `<p class="lead">No news yet.</p>`;
+    slider();
   }
 
   function renderResearch() {
-    $("[data-rlist]").innerHTML = L.research.map(r => {
-      const lead = memberById(r.lead);
-      const n = L.publications.filter(p => p.tags.includes(r.id)).length;
-      const projs = L.projects.filter(p => p.program === r.id);
-      return `
-      <div class="ritem" id="${esc(r.id)}" style="--c:${esc(r.color)}">
-        <button class="ritem__head" aria-expanded="false">
-          <span class="ritem__num mono">${esc(r.number)}</span><span class="ritem__title">${esc(r.title)}</span>
-          <span class="ritem__status"><i></i>${esc(r.status)} · ${esc(r.years)}</span><span class="ritem__plus">+</span>
-        </button>
-        <div class="ritem__body"><div><div class="ritem__grid">
-          <div></div>
-          <div><p>${esc(r.description)}</p><div class="tags">${r.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div></div>
-          <div class="kv">
-            <div><span class="mono muted">Lead</span>${lead ? `<a href="${personUrl(lead)}">${esc(lead.name)}</a>` : "—"}</div>
-            <div><span class="mono muted">Funding</span><span>${esc(r.funding)}</span></div>
-            <div><span class="mono muted">Period</span><span>${esc(r.years)}</span></div>
-            <div><span class="mono muted">Papers</span><a href="publications.html?topic=${esc(r.id)}">${n} publication${n === 1 ? "" : "s"}</a></div>
-            ${projs.length ? `<div><span class="mono muted">Projects</span><span>${projs.map(p => `<a href="${projectUrl(p)}">${esc(p.title)}</a>`).join("<br>")}</span></div>` : ""}
-          </div>
-        </div></div></div>
-      </div>`;
-    }).join("");
+    $("[data-rlist]").innerHTML = L.research.map((r, i) => `
+      <a class="ritem" id="${esc(r.id)}" href="${programUrl(r)}" style="--c:${esc(r.color)};--d:${i * 0.05}s" data-reveal>
+        <span class="ritem__head">
+          <span class="ritem__num mono">${esc(r.number)}</span>
+          <span><span class="ritem__title">${esc(r.title)}</span><span class="ritem__short">${esc(r.short)}</span></span>
+          <span class="ritem__status"><i></i>${esc(r.status)} · ${esc(r.years)}</span>
+          <span class="ritem__plus">${icon.arrow}</span>
+        </span>
+      </a>`).join("");
+  }
 
-    $$(".ritem").forEach(item => $(".ritem__head", item).addEventListener("click", () => {
-      const open = item.classList.toggle("is-open");
-      $(".ritem__head", item).setAttribute("aria-expanded", open);
-    }));
-    const target = location.hash && document.getElementById(location.hash.slice(1));
-    if (target) setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "start" }), 300);
+  function renderProgram() {
+    const id = new URLSearchParams(location.search).get("id");
+    const idx = L.research.findIndex(x => x.id === id);
+    const root = $("[data-program]");
+    if (idx < 0) {
+      root.innerHTML = `<div class="container" style="padding-block:200px 80px"><h1 class="d-2">Program not found.</h1>
+        <p class="lead" style="margin:20px 0 32px">This research program doesn't exist or has moved.</p><a class="btn" href="research.html">All research ${icon.arrow}</a></div>`;
+      return;
+    }
+    const r = L.research[idx];
+    const prev = L.research[(idx - 1 + L.research.length) % L.research.length], next = L.research[(idx + 1) % L.research.length];
+    const lead = memberById(r.lead);
+    const pubs = L.publications.filter(p => p.tags.includes(r.id));
+    const projs = projectsSorted().filter(p => p.program === r.id);
+    const people = L.team.filter(m => m.id === r.lead || (m.programs || []).includes(r.id))
+      .sort((a, b) => (b.id === r.lead) - (a.id === r.lead));
+    const body = [r.description, ...(r.body || [])].filter(Boolean);
+    const url = location.href;
+    document.title = `${r.title} — ${L.name} Lab`;
+    $('meta[name="description"]')?.setAttribute("content", r.short || r.description);
+
+    root.innerHTML = `
+      <article class="article program" style="--c:${esc(r.color)}">
+        <header class="article__head container">
+          <div class="crumbs mono"><a href="index.html">Home</a><span>/</span><a href="research.html">Research</a><span>/</span><span>${esc(r.number)}</span></div>
+          <div class="article__meta mono"><span>Program ${esc(r.number)}</span><span class="pcard__tag"><i style="background:${esc(r.color)}"></i> ${esc(r.status)}</span>${r.years ? `<span>${esc(r.years)}</span>` : ""}</div>
+          <h1 class="d-1 split">${esc(r.title)}</h1>
+          ${r.short ? `<p class="lead article__sum" data-reveal>${esc(r.short)}</p>` : ""}
+        </header>
+        <div class="article__cover container" data-reveal>${r.image
+          ? `<img src="${esc(r.image)}" alt="${esc(r.title)}">`
+          : `<div class="cover program__art" style="--c:${esc(r.color)}">${art[r.id] || `<img class="cover__art" src="assets/img/deco/${motifFor[r.id] || "flask"}.svg" alt="">`}</div>`}</div>
+        <div class="article__layout container">
+          <aside class="article__side">
+            <div class="kv">
+              <div><span class="mono muted">Lead</span>${lead ? `<a href="${personUrl(lead)}">${esc(lead.name)}</a>` : "—"}</div>
+              <div><span class="mono muted">Status</span><span>${esc(r.status || "—")}</span></div>
+              <div><span class="mono muted">Period</span><span>${esc(r.years || "—")}</span></div>
+              <div><span class="mono muted">Funding</span><span>${esc(r.funding || "—")}</span></div>
+              <div><span class="mono muted">Papers</span><a href="publications.html?topic=${esc(r.id)}">${pubs.length} publication${pubs.length === 1 ? "" : "s"}</a></div>
+            </div>
+            ${r.tags.length ? `<div class="tags">${r.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : ""}
+            ${shareBox(r.title, r.short || r.description, url)}
+          </aside>
+          <div class="article__body">${body.map((t, i) => `<p data-reveal style="--d:${i * 0.05}s">${esc(t)}</p>`).join("")}</div>
+        </div>
+      </article>
+
+      ${projs.length ? `<section class="section section--soft"><div class="container">
+        <div class="sec-head"><span class="mono label">Projects</span><h2 class="d-2">Current work</h2><a class="link-arrow" href="projects.html">All projects ${icon.arrow}</a></div>
+        <div class="pgrid">${projs.map(projectCard).join("")}</div>
+      </div></section>` : ""}
+
+      ${people.length ? `<section class="section"><div class="container">
+        <div class="sec-head"><span class="mono label">People</span><h2 class="d-2">The team <em>${people.length}</em></h2><a class="link-arrow" href="team.html">All people ${icon.arrow}</a></div>
+        <div class="team-grid">${people.map(memberCard).join("")}</div>
+      </div></section>` : ""}
+
+      ${pubs.length ? `<section class="section"><div class="container">
+        <div class="sec-head"><span class="mono label">Publications</span><h2 class="d-2">Selected papers <em>${pubs.length}</em></h2><a class="link-arrow" href="publications.html?topic=${esc(r.id)}">All papers ${icon.arrow}</a></div>
+        <div class="pubs">${pubs.map(pubRow).join("")}</div>
+      </div></section>` : ""}
+
+      <nav class="person-nav container">
+        <a href="${programUrl(prev)}"><span class="mono muted">← Previous program</span><strong>${esc(prev.title)}</strong></a>
+        <a href="${programUrl(next)}" style="text-align:right"><span class="mono muted">Next program →</span><strong>${esc(next.title)}</strong></a>
+      </nav>`;
+
+    wireShare(r.title, r.short || r.description, url);
   }
 
   function renderProjects() {
@@ -390,21 +540,14 @@
       <article class="article">
         <header class="article__head container">
           <div class="crumbs mono"><a href="index.html">Home</a><span>/</span><a href="projects.html">Projects</a><span>/</span><span>${esc(p.tag)}</span></div>
-          <div class="article__meta mono"><span>${fmtDate(p.date)}</span><span class="pcard__tag">${esc(p.tag)}</span>${r ? `<a href="research.html#${esc(r.id)}"><i style="background:${esc(r.color)}"></i>${esc(r.title)}</a>` : ""}</div>
+          <div class="article__meta mono"><span>${fmtDate(p.date)}</span><span class="pcard__tag">${esc(p.tag)}</span>${r ? `<a href="${programUrl(r)}"><i style="background:${esc(r.color)}"></i>${esc(r.title)}</a>` : ""}</div>
           <h1 class="d-1 split">${esc(p.title)}</h1>
           <p class="lead article__sum" data-reveal>${esc(p.summary)}</p>
         </header>
         <div class="article__cover container" data-reveal>${cover(p)}</div>
         <div class="article__layout container">
           <aside class="article__side">
-            <div class="share">
-              <span class="mono muted">Share</span>
-              <button class="share__btn" data-share>${icon.share}<span>Share</span></button>
-              <button class="share__btn" data-copy>${icon.link}<span>Copy link</span></button>
-              <a class="share__btn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(p.title)}&url=${encodeURIComponent(url)}"><b>X</b><span>Post</span></a>
-              <a class="share__btn" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}"><b>in</b><span>LinkedIn</span></a>
-              <a class="share__btn" href="mailto:?subject=${encodeURIComponent(p.title)}&body=${encodeURIComponent(p.summary + "\n\n" + url)}"><b>@</b><span>Email</span></a>
-            </div>
+            ${shareBox(p.title, p.summary, url)}
             ${team.length ? `<div class="article__team"><span class="mono muted">Team</span>${team.map(m => `<a href="${personUrl(m)}" class="chipp"><span class="chipp__av">${avatar(m)}</span>${esc(m.name)}</a>`).join("")}</div>` : ""}
           </aside>
           <div class="article__body">${p.body.map((t, i) => `<p data-reveal style="--d:${i * 0.05}s">${esc(t)}</p>`).join("")}</div>
@@ -415,16 +558,50 @@
         <div class="pgrid">${related.map(projectCard).join("")}</div>
       </div></section>`;
 
-    const toast = msg => {
-      let t = $(".toast"); if (!t) { t = document.createElement("div"); t.className = "toast"; document.body.append(t); }
-      t.textContent = msg; t.classList.add("is-on"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("is-on"), 1800);
-    };
-    const copy = () => navigator.clipboard?.writeText(url).then(() => toast("Link copied"), () => toast(url));
-    $("[data-copy]").addEventListener("click", copy);
-    $("[data-share]").addEventListener("click", () => {
-      if (navigator.share) navigator.share({ title: p.title, text: p.summary, url }).catch(() => {});
-      else copy();
-    });
+    wireShare(p.title, p.summary, url);
+  }
+
+  function renderNewsItem() {
+    const id = new URLSearchParams(location.search).get("id");
+    const list = newsSorted();
+    const idx = list.findIndex(x => x.id === id);
+    const root = $("[data-news-item]");
+    if (idx < 0) {
+      root.innerHTML = `<div class="container" style="padding-block:200px 80px"><h1 class="d-2">News not found.</h1>
+        <p class="lead" style="margin:20px 0 32px">This news item doesn't exist or has moved.</p><a class="btn" href="index.html#news">All news ${icon.arrow}</a></div>`;
+      return;
+    }
+    const n = list[idx];
+    const newer = list[idx - 1], older = list[idx + 1];
+    const more = list.filter(x => x.id !== n.id).slice(0, 3);
+    const url = location.href;
+    document.title = `${n.title} — ${L.name} Lab`;
+    $('meta[name="description"]')?.setAttribute("content", n.summary || n.title);
+
+    root.innerHTML = `
+      <article class="article">
+        <header class="article__head container">
+          <div class="crumbs mono"><a href="index.html">Home</a><span>/</span><a href="index.html#news">News</a><span>/</span><span>${esc(n.tag)}</span></div>
+          <div class="article__meta mono"><span>${fmtDate(n.date)}</span><span class="pcard__tag">${esc(n.tag)}</span></div>
+          <h1 class="d-1 split">${esc(n.title)}</h1>
+          ${n.summary ? `<p class="lead article__sum" data-reveal>${esc(n.summary)}</p>` : ""}
+        </header>
+        <div class="article__cover container" data-reveal>${newsCover(n)}</div>
+        <div class="article__layout container">
+          <aside class="article__side">${shareBox(n.title, n.summary || n.title, url)}</aside>
+          <div class="article__body">${n.body.map((t, i) => `<p data-reveal style="--d:${i * 0.05}s">${esc(t)}</p>`).join("")}</div>
+        </div>
+      </article>
+      <nav class="person-nav container">
+        ${older ? `<a href="${newsUrl(older)}"><span class="mono muted">← Older</span><strong>${esc(older.title)}</strong></a>` : "<span></span>"}
+        ${newer ? `<a href="${newsUrl(newer)}" style="text-align:right"><span class="mono muted">Newer →</span><strong>${esc(newer.title)}</strong></a>` : "<span></span>"}
+      </nav>
+      ${more.length ? `<section class="section section--soft"><div class="container">
+        <div class="sec-head"><span class="mono label">More news</span><h2 class="d-2">Keep reading</h2><a class="link-arrow" href="index.html#news">All news ${icon.arrow}</a></div>
+        <div class="pgrid">${more.map(newsCard).join("")}</div>
+      </div></section>` : ""}`;
+
+    wireShare(n.title, n.summary || n.title, url);
   }
 
   function renderTeam() {
@@ -539,7 +716,7 @@
   }
 
   /* ---------------- page lifecycle ---------------- */
-  const renderers = { home: renderHome, research: renderResearch, projects: renderProjects, project: renderProject, team: renderTeam, publications: renderPublications, person: renderPerson };
+  const renderers = { home: renderHome, research: renderResearch, projects: renderProjects, project: renderProject, program: renderProgram, "news-item": renderNewsItem, team: renderTeam, publications: renderPublications, person: renderPerson };
   function initPage() {
     (renderers[pageName()] || (() => {}))();
     updateActiveNav();
